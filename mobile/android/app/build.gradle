@@ -7,8 +7,9 @@ android {
         applicationId "nl.procontrolworks.ideely"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        // Versienummer komt uit de Play-bouwstraat (moet bij elke upload hoger); lokaal en voor testversies 1.
+        versionCode((System.getenv("VERSION_CODE") ?: "1").toInteger())
+        versionName(System.getenv("VERSION_NAME") ?: "1.0")
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -25,12 +26,23 @@ android {
             keyAlias "test"
             keyPassword "ideely-test"
         }
+        // Geheime uploadsleutel voor Google Play. Alleen beschikbaar in de Play-bouwstraat (play-release.yml).
+        if (System.getenv("UPLOAD_STORE_FILE")) {
+            upload {
+                storeFile file(System.getenv("UPLOAD_STORE_FILE"))
+                storeType "pkcs12"
+                storePassword System.getenv("UPLOAD_KEY_PASSWORD")
+                keyAlias "upload"
+                keyPassword System.getenv("UPLOAD_KEY_PASSWORD")
+            }
+        }
     }
     buildTypes {
         debug {
             signingConfig signingConfigs.test
         }
         release {
+            if (System.getenv("UPLOAD_STORE_FILE")) signingConfig signingConfigs.upload
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
