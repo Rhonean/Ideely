@@ -1,4 +1,6 @@
 // Kopieert de webapp naar www/ voor de telefoon-app. De bron blijft index.html in de hoofdmap.
+// IDEELY_BUILD=test (gewone testversie, ideely-test.apk): zonder betaalmodel, dus gratis en onbeperkt.
+// De Play Store-versie wordt zonder deze variabele gebouwd en heeft het betaalmodel wel.
 import fs from "fs";
 import path from "path";
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..", "..");
@@ -7,5 +9,13 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 for (const f of ["index.html", "icon.svg", "icon-192.png", "icon-512.png"]) {
   fs.copyFileSync(path.join(root, f), path.join(out, f));
+}
+if (process.env.IDEELY_BUILD === "test") {
+  const p = path.join(out, "index.html");
+  const html = fs.readFileSync(p, "utf8");
+  const free = html.replace(/const RC_KEYS=\{android:"[^"]*",ios:"[^"]*"\};/, 'const RC_KEYS={android:"",ios:""};');
+  if (free === html) throw new Error("RC_KEYS niet gevonden: testversie zou het betaalmodel houden");
+  fs.writeFileSync(p, free);
+  console.log("testversie: betaalmodel uit");
 }
 console.log("www klaar:", fs.readdirSync(out).join(", "));

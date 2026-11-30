@@ -31,6 +31,8 @@ jobs:
 
       - name: Webapp klaarzetten en synchroniseren
         working-directory: mobile
+        env:
+          IDEELY_BUILD: test
         run: npm run build:www && npx cap sync android
 
       - name: Testversie bouwen
