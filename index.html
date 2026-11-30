@@ -9,9 +9,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ideely">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
 <style>
@@ -291,8 +291,9 @@ h2 .cnt{font-size:.8rem;color:var(--muted);font-weight:500}
 <script>
 /* In de app op de telefoon staat de server elders dan de pagina */
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
-const SITE="https://ideely.vercel.app";
-const API=NATIVE?SITE:"";
+/* Webpagina's (voorwaarden, privacy, webversie) op GitHub Pages; de serverkant op Supabase Edge Functions */
+const SITE="https://rhonean.github.io/Ideely";
+const API="https://uqyeqahgclcprmnuzveq.supabase.co/functions/v1/ideely";
 /* Taal: nl, en of de. Gekozen bij de start of in Instellingen; anders de taal van het toestel. */
 const LANGS=["nl","en","de"];
 const LANG=(()=>{try{const l=JSON.parse(localStorage.getItem("ideely")||"null");if(l&&l.prof&&LANGS.includes(l.prof.lang))return l.prof.lang}catch{}
@@ -675,7 +676,7 @@ function renderOb(){
 /* ---------- Claude: aanbevelingen en genereren ---------- */
 const ERR={not_found:T("Dit onderdeel is niet gevonden.","This item wasn't found.","Dieser Inhalt wurde nicht gefunden."),no_code:T("Voor de AI-functies is een toegangscode nodig.","The AI features need an access code.","Für die KI-Funktionen ist ein Zugangscode nötig."),not_configured:T("De AI-functies zijn nog niet ingesteld op de server.","The AI features aren't set up on the server yet.","Die KI-Funktionen sind auf dem Server noch nicht eingerichtet."),bad_key:T("De API-sleutel op de server wordt niet geaccepteerd.","The server's API key isn't accepted.","Der API-Schlüssel auf dem Server wird nicht akzeptiert."),no_credit:T("Er staat geen tegoed op het AI-account.","There's no credit on the AI account.","Auf dem KI-Konto ist kein Guthaben."),bad_model:T("Het gekozen AI-model bestaat niet (meer).","The chosen AI model doesn't exist (any more).","Das gewählte KI-Modell gibt es nicht (mehr)."),offline:T("Geen verbinding. Controleer je internet en probeer het opnieuw.","No connection. Check your internet and try again.","Keine Verbindung. Prüfe dein Internet und versuch es erneut."),rate_limited:T("Je hebt de limiet voor nu bereikt. Probeer het over een uur opnieuw.","You've reached the limit for now. Try again in an hour.","Du hast das Limit für jetzt erreicht. Versuch es in einer Stunde erneut."),forbidden:T("Deze aanvraag werd geweigerd.","This request was refused.","Diese Anfrage wurde abgelehnt."),upstream_error:T("De AI-dienst gaf een fout. Probeer het zo opnieuw.","The AI service returned an error. Try again shortly.","Der KI-Dienst meldete einen Fehler. Versuch es gleich erneut."),refused:T("Dit verzoek werd geweigerd. Probeer een andere titel.","This request was refused. Try another title.","Diese Anfrage wurde abgelehnt. Versuch einen anderen Titel."),invalid_json:T("Het antwoord was onvolledig. Probeer het opnieuw.","The answer was incomplete. Please try again.","Die Antwort war unvollständig. Bitte versuch es erneut."),prompt_too_large:T("De tekst is te lang. Plak een kortere tekst.","The text is too long. Paste a shorter one.","Der Text ist zu lang. Füge einen kürzeren ein.")};
 const errMsg=e=>e?.code==="cancelled"?T("Gestopt.","Stopped.","Gestoppt."):(ERR[e?.code]||T("Er ging iets mis. Probeer het opnieuw.","Something went wrong. Please try again.","Etwas ist schiefgelaufen. Bitte versuch es erneut."));
-/* AI via de eigen serverfunctie /api/ai, beveiligd met een toegangscode */
+/* AI via de eigen serverfunctie (route /ai) */
 function getCode(){try{return (localStorage.getItem("ideely-code")||localStorage.getItem("ideeenstash-code"))||""}catch{return ""}}
 function setCode(c){try{localStorage.setItem("ideely-code",c)}catch{}}
 let codeAsk=null;
@@ -699,7 +700,7 @@ async function aiCall(input,opts={},retried){
   if(opts.signal?.aborted)throw aiErr("cancelled","");
   const code=getCode();
   let res;
-  try{res=await fetch(API+"/api/ai",{method:"POST",headers:{"content-type":"application/json","x-app-code":code},body:JSON.stringify({prompt:input,tier:opts.modelTier||"default",maxTokens:opts.maxTokens||2500}),signal:opts.signal})}
+  try{res=await fetch(API+"/ai",{method:"POST",headers:{"content-type":"application/json","x-app-code":code},body:JSON.stringify({prompt:input,tier:opts.modelTier||"default",maxTokens:opts.maxTokens||2500}),signal:opts.signal})}
   catch(e){throw aiErr(opts.signal?.aborted?"cancelled":"offline","")}
   if(res.status===401){if(retried)throw aiErr("no_code","");const c=await askCode(true);if(!c)throw aiErr("no_code","");return aiCall(input,opts,true)}
   if(!res.ok){let j={};try{j=await res.json()}catch{}throw aiErr(j.error||("http_"+res.status),j.message||"")}
@@ -877,7 +878,7 @@ function endInner(b){return b.live?`<div class="kicker">${T("Even geduld","One m
 /* Koopknop: via ons tussenadres (telt de klik, voegt de partnercode toe) naar bol.com of Amazon */
 const STORE=T("bol.com","Amazon","Amazon");
 function buyUrl(b){const q=`${LANG==="nl"&&b.titleNl?b.titleNl:b.title} ${b.author||""}`.trim();
-  return `${SITE}/api/go?id=${encodeURIComponent(b.id)}&lang=${LANG}&t=${encodeURIComponent(q)}`}
+  return `${API}/go?id=${encodeURIComponent(b.id)}&lang=${LANG}&t=${encodeURIComponent(q)}`}
 const canBuy=b=>!b.live&&!b.unknown&&b.kind!=="tekst"&&!!b.title;
 const AFF_NOTE=T("Partnerlink: Ideely krijgt een kleine vergoeding als je het boek koopt. Jij betaalt niets extra.","Affiliate link: Ideely earns a small fee if you buy the book. It costs you nothing extra.","Partnerlink: Ideely erhält eine kleine Vergütung, wenn du das Buch kaufst. Für dich kostet es nichts extra.");
 function buyBlock(b){return canBuy(b)?`<div class="buy"><a class="buybtn" href="${buyUrl(b)}" target="_blank" rel="noopener sponsored">${T("Lees het hele boek","Read the full book","Das ganze Buch lesen")} · ${STORE}</a><small>${AFF_NOTE}</small></div>`:""}
@@ -957,7 +958,7 @@ async function toggleDeep(b,i,btn){
   deepBusy=sid;
   try{
     const shared=b.catalog||b.lazy;
-    const r=shared?await streamGet(`${API}/api/deep?id=${encodeURIComponent(b.id)}&i=${i}${LQ}`,text=>{if(box.isConnected)renderDeep(box,text)})
+    const r=shared?await streamGet(`${API}/deep?id=${encodeURIComponent(b.id)}&i=${i}${LQ}`,text=>{if(box.isConnected)renderDeep(box,text)})
       :await SAMPLE_FN(deepPrompt(b,b.ideas[i]),{modelTier:"default",maxTokens:4000,onText:({text})=>{if(!box.isConnected)return;renderDeep(box,text)}});
     if(r.json)throw aiErr("upstream_error","");
     const txt=r.truncated?cutToSentence(r.text):r.text;
@@ -987,7 +988,7 @@ function prefetch(books){
 }
 function pumpPrefetch(){
   while(prefRunning<2&&prefQueue.length){const b=prefQueue.shift();if(b.ideas.length||PREF[b.id])continue;prefRunning++;
-    PREF[b.id]=fetch(API+"/api/book?warm=1&id="+encodeURIComponent(b.id)+LQ).then(r=>r.ok?r.json():null).then(j=>{
+    PREF[b.id]=fetch(API+"/book?warm=1&id="+encodeURIComponent(b.id)+LQ).then(r=>r.ok?r.json():null).then(j=>{
       if(j&&j.data&&!b.ideas.length&&!b.live){S.shared={...S.shared,[SK(b.id)]:j.data};lsSet();applyShared(b,j.data)}
     }).catch(()=>{}).finally(()=>{prefRunning--;delete PREF[b.id];pumpPrefetch()});}
 }
@@ -1009,7 +1010,7 @@ async function loadShared(b){
     if(meta&&!g.reject&&o.title&&o.body){b.ideas.push({title:String(o.title),body:String(o.body),apply:o.apply?String(o.apply):""});if(!R.hidden&&rBook===b)liveAdd(b.ideas.length-1)}};
   const fail=msg=>{b.live=false;b.ideas=[];g.done=true;if(gen===g)gen=null;if(!R.hidden&&rBook===b)closeReader();toast(msg)};
   try{
-    const r=await streamGet(API+"/api/book?id="+encodeURIComponent(b.id)+LQ,text=>{const parts=text.split("\n");parts.pop();parts.slice(seen).forEach(handle);seen=parts.length});
+    const r=await streamGet(API+"/book?id="+encodeURIComponent(b.id)+LQ,text=>{const parts=text.split("\n");parts.pop();parts.slice(seen).forEach(handle);seen=parts.length});
     if(r.json){b.live=false;g.done=true;if(gen===g)gen=null;const d=r.json.data;S.shared={...S.shared,[SK(b.id)]:d};lsSet();applyShared(b,d);
       if(b.unknown){if(!R.hidden&&rBook===b)closeReader();toast(NOSUM);return}
       if(!R.hidden&&rBook===b)openReader(b.id,Math.min(prog(b),b.ideas.length));return}
@@ -1190,7 +1191,7 @@ function initNative(){
 let toastT;function toast(m){const el=document.getElementById("toast");el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2600)}
 
 render();initStore();initNative();
-if(!NATIVE&&"serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+if(!NATIVE&&"serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>
 </html>
