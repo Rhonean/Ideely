@@ -29,7 +29,7 @@ jobs:
           cp index.html sw.js manifest.webmanifest icon.svg icon-180.png icon-192.png icon-512.png _site/app/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
       - id: deployment
