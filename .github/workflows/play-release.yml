@@ -1,5 +1,5 @@
 # Bouwt de officiële Play Store-versie (.aab), ondertekend met de geheime uploadsleutel.
-# Start: push een tag "v1.0.0" (enz.), of Actions → "Play Store-versie" → Run workflow.
+# Start: verhoog het versienummer in release-version.txt (bijv. 1.0.1), of Actions → "Play Store-versie" → Run workflow.
 # Vereist geheim: UPLOAD_KEY_PASSWORD (Settings → Secrets and variables → Actions).
 # De eerste keer maakt deze bouwstraat de uploadsleutel zelf aan en bewaart hem versleuteld
 # (AES-256, sleutel afgeleid van UPLOAD_KEY_PASSWORD) in mobile/android/signing/.
@@ -7,7 +7,8 @@ name: Play Store-versie
 
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
+    paths: ["release-version.txt"]
   workflow_dispatch:
 
 permissions:
@@ -73,7 +74,7 @@ jobs:
         shell: bash
         run: |
           echo "VERSION_CODE=$((100 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
-          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF#refs/tags/v}"; else V="1.0.${GITHUB_RUN_NUMBER}"; fi
+          V="$(tr -d '[:space:]' < release-version.txt 2>/dev/null)"; [ -n "$V" ] || V="1.0.${GITHUB_RUN_NUMBER}"
           echo "VERSION_NAME=$V" >> "$GITHUB_ENV"
 
       - name: Pakketten en webapp
