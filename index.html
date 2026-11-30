@@ -668,7 +668,7 @@ function renderOb(){
   const cl=document.getElementById("obclose");if(cl)cl.onclick=()=>{OB.hidden=true};
   document.getElementById("obnext").onclick=()=>{if(!last){obStep++;OB.querySelector(".ob-in").scrollTop=0;renderOb();return}
     const first=!obEdit;
-    Object.assign(S.prof,{goals:d.goals,topics:d.topics,topicsCustom:d.custom,goal:d.goal,read:d.read,reminder:d.reminder,onboarded:true,introSeen:true});aiRecs=null;
+    Object.assign(S.prof,{goals:d.goals,topics:d.topics,topicsCustom:d.custom,goal:d.goal,read:d.read,reminder:d.reminder,onboarded:true,introSeen:true});aiRecs=null;if(first)track("onboarded");
     profChanged(true);OB.hidden=true;tab="home";render();main.scrollTop=0;scheduleReminders();
     if(first&&GATED&&!isPremium())openPaywall("onboarding");else toast(obEdit?T("Profiel opgeslagen","Profile saved","Profil gespeichert"):T("Veel leesplezier","Happy reading","Viel Spaß beim Lesen"))};
 }
@@ -892,6 +892,7 @@ function openReader(id,startAt){
   if(b.unknown){toast(NOSUM);return}
   if(!mayOpen(b)){openPaywall("book",b);return}
   if(b.lazy&&!b.ideas.length&&!b.live){loadShared(b);return}
+  track("book_open",b.kind?"eigen":b.id);
   rBook=b;
   R.className="reader";R.style.setProperty("--tc",topicColor(b.topic));
   R.innerHTML=`<div class="rbar"><button id="rclose" aria-label="${T("Sluiten","Close","Schließen")}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -913,7 +914,7 @@ function onPos(){if(!rBook||!rSlides)return;const b=rBook,n=b.ideas.length,i=cur
   if(i===lastPos)return;lastPos=i;
   if(b.live)return;
   const seen=Math.min(i,n),had=S.prof.progress[b.id]||0;
-  if(seen>had){for(let k=had;k<seen;k++)countRead();S.prof.progress={...S.prof.progress,[b.id]:seen};profChanged()}}
+  if(seen>had){for(let k=had;k<seen;k++)countRead();S.prof.progress={...S.prof.progress,[b.id]:seen};profChanged();if(seen>=n&&had<n)track("book_done",b.kind?"eigen":b.id)}}
 function bindReader(){
   const b=rBook;
   const dn=document.getElementById("rdone");if(dn)dn.onclick=closeReader;
@@ -921,7 +922,7 @@ function bindReader(){
   const del=document.getElementById("rdel");
   if(del)del.onclick=()=>{if(del.dataset.armed){delBook(b.id).then(()=>{closeReader();toast(T("Verwijderd","Removed","Entfernt"))}).catch(()=>toast(T("Verwijderen lukte niet","Couldn't remove","Entfernen fehlgeschlagen")))}else{del.dataset.armed=1;del.textContent=T("Tik nogmaals om te verwijderen","Tap again to remove","Zum Entfernen erneut tippen")}};
   R.querySelectorAll("[data-next]").forEach(x=>x.onclick=()=>{const id=x.dataset.next;closeReader();openReader(id)});
-  R.querySelectorAll("[data-save]").forEach(btn=>{if(btn.dataset.bound)return;btn.dataset.bound=1;btn.onclick=async()=>{const i=+btn.dataset.save,sid=b.id+"_"+i,on=btn.getAttribute("aria-pressed")==="true",lab=btn.querySelector("span");
+  R.querySelectorAll("[data-save]").forEach(btn=>{if(btn.dataset.bound)return;btn.dataset.bound=1;btn.onclick=async()=>{const i=+btn.dataset.save,sid=b.id+"_"+i,on=btn.getAttribute("aria-pressed")==="true",lab=btn.querySelector("span");if(!on)track("save",b.kind?"eigen":b.id);
     if(b.live){toast(L_WAIT);return}
     btn.setAttribute("aria-pressed",String(!on));lab.textContent=on?L_SAVE:L_SAVED;
     try{if(on)await delSaved(sid);else await putSaved({id:sid,bookId:b.id,idx:i,title:b.ideas[i].title,body:b.ideas[i].body,apply:b.ideas[i].apply||"",bookTitle:(b.titleNl||b.title)+(b.author?" · "+b.author:""),topic:b.topic,savedAt:Date.now()});toast(on?T("Verwijderd uit Bewaard","Removed from Saved","Aus Gespeichert entfernt"):L_SAVED)}
@@ -950,7 +951,7 @@ async function toggleDeep(b,i,btn){
   if(!isPremium()){openPaywall("deep");return}
   const box=document.getElementById("deep-"+i),lab=btn.querySelector("span"),sid=SK(b.id)+"_"+i;
   if(!box.hidden){box.hidden=true;btn.setAttribute("aria-expanded","false");lab.textContent=L_SHOWDEEP;return}
-  box.hidden=false;btn.setAttribute("aria-expanded","true");lab.textContent=T("Verberg verdieping","Hide deep dive","Vertiefung ausblenden");
+  box.hidden=false;btn.setAttribute("aria-expanded","true");track("deep",b.kind?"eigen":b.id);lab.textContent=T("Verberg verdieping","Hide deep dive","Vertiefung ausblenden");
   if(S.deep[sid]&&endsWell(S.deep[sid])){renderDeep(box,S.deep[sid]);return}
   if(b.live){box.innerHTML=`<div class="dk">${L_DEEP}</div><p>${L_WAIT}.</p>`;return}
   if(deepBusy){box.innerHTML=`<div class="dk">${L_DEEP}</div><p>${T("Er wordt al een andere verdieping geschreven. Probeer het zo opnieuw.","Another deep dive is being written. Try again in a moment.","Gerade wird eine andere Vertiefung geschrieben. Versuch es gleich noch einmal.")}</p>`;return}
@@ -1047,6 +1048,15 @@ function loadBackup(e){const f=e.target.files[0];if(!f)return;const r=new FileRe
 /* ================= App-laag: abonnement, herinneringen, widget ================= */
 const PLUG=n=>(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins[n])||null;
 const PLATFORM=NATIVE?window.Capacitor.getPlatform():"web";
+/* Anonieme meting: een willekeurige app-code (geen naam, e-mail of toestel-ID) en wat er gebeurt,
+   zodat we zien of mensen blijven lezen. Niets wordt gekoppeld aan wie je bent. */
+const APP_VER="1.0.0";
+function track(ev,book){try{
+  if(!S.prof.uid){S.prof.uid=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));profChanged()}
+  fetch(API+"/ev",{method:"POST",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({uid:S.prof.uid,ev,book:book||null,lang:LANG,plat:PLATFORM,ver:APP_VER})}).catch(()=>{});
+}catch{}}
+/* Eén keer per dag "open" */
+function trackOpen(){const d=dayKey();if(S.prof.lastOpen!==d){S.prof.lastOpen=d;profChanged();track("open")}}
 // Publieke SDK-sleutels van RevenueCat (geen geheimen). Leeg = abonnementen nog niet actief: alles blijft gratis.
 const RC_KEYS={android:"",ios:""};
 const RC_ENTITLEMENT="premium";
@@ -1073,6 +1083,7 @@ async function rcInit(){
 const PWR={onboarding:"",book:T("Je hebt je gratis boek van vandaag geopend.","You've opened today's free book.","Du hast dein kostenloses Buch für heute geöffnet."),deep:T("Verdiepingen horen bij Premium.","Deep dives are part of Premium.","Vertiefungen gehören zu Premium."),own:T("Zelf boeken en artikelen toevoegen hoort bij Premium.","Adding your own books and articles is part of Premium.","Eigene Bücher und Artikel hinzufügen gehört zu Premium.")};
 const PW=document.getElementById("pw");let pwOffer=null,pwPick="ANNUAL",pwBusy=false,pwAfter=null;
 async function openPaywall(reason,book){
+  track("paywall",reason);
   pwAfter=book||null;PW.hidden=false;renderPaywall(reason);
   const P=PLUG("Purchases");
   if(P&&GATED&&!pwOffer){try{const o=await P.getOfferings();pwOffer=o?.current||null}catch{}renderPaywall(reason)}
@@ -1116,13 +1127,13 @@ async function buy(reason){
   const P=PLUG("Purchases"),p=pkg(pwPick);if(!P||!p)return;
   pwBusy=true;renderPaywall(reason);
   try{const r=await P.purchasePackage({aPackage:p});const ok=!!r?.customerInfo?.entitlements?.active?.[RC_ENTITLEMENT];setPremium(ok);
-    pwBusy=false;if(ok){const b=pwAfter;closePaywall();toast(T("Welkom bij Premium","Welcome to Premium","Willkommen bei Premium"));if(b)openReader(b.id)}else renderPaywall(reason)}
+    pwBusy=false;if(ok){track("buy",pwPick);const b=pwAfter;closePaywall();toast(T("Welkom bij Premium","Welcome to Premium","Willkommen bei Premium"));if(b)openReader(b.id)}else renderPaywall(reason)}
   catch(e){pwBusy=false;renderPaywall(reason);if(!e?.userCancelled&&e?.code!=="1")toast(T("De aankoop is niet gelukt. Probeer het opnieuw.","The purchase didn't go through. Please try again.","Der Kauf hat nicht geklappt. Bitte versuch es erneut."))}
 }
 async function restore(){
   const P=PLUG("Purchases");if(!P)return;
   try{const r=await P.restorePurchases();const ok=!!r?.customerInfo?.entitlements?.active?.[RC_ENTITLEMENT];setPremium(ok);
-    toast(ok?T("Je Premium-abonnement is hersteld","Your Premium subscription has been restored","Dein Premium-Abo wurde wiederhergestellt"):T("Geen actief abonnement gevonden","No active subscription found","Kein aktives Abo gefunden"));if(ok)closePaywall()}catch{toast(T("Herstellen lukte niet","Couldn't restore","Wiederherstellen fehlgeschlagen"))}
+    if(ok)track("restore");toast(ok?T("Je Premium-abonnement is hersteld","Your Premium subscription has been restored","Dein Premium-Abo wurde wiederhergestellt"):T("Geen actief abonnement gevonden","No active subscription found","Kein aktives Abo gefunden"));if(ok)closePaywall()}catch{toast(T("Herstellen lukte niet","Couldn't restore","Wiederherstellen fehlgeschlagen"))}
 }
 
 /* Idee van de dag: voor widget en herinnering */
@@ -1182,7 +1193,7 @@ function initNative(){
     if(tab!=="home"){tab="home";render();return}
     A.exitApp?.();
   });
-  A?.addListener("appStateChange",st=>{if(st.isActive){render();updateWidget()}else{updateWidget();scheduleReminders()}});
+  A?.addListener("appStateChange",st=>{if(st.isActive){render();updateWidget();trackOpen()}else{updateWidget();scheduleReminders()}});
   /* Tik op een melding: open het boek waar de melding over gaat */
   PLUG("LocalNotifications")?.addListener?.("localNotificationActionPerformed",e=>{tab="home";render();
     const id=e?.notification?.extra?.open;if(id&&findBook(id)&&S.prof.onboarded)setTimeout(()=>{if(R.hidden)openReader(id)},350)});
@@ -1190,7 +1201,7 @@ function initNative(){
 
 let toastT;function toast(m){const el=document.getElementById("toast");el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2600)}
 
-render();initStore();initNative();
+render();initStore();initNative();trackOpen();
 if(!NATIVE&&"serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>

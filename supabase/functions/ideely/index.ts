@@ -5,6 +5,7 @@
 //   GET  /ideely/deep?id=&i=&lang=       gedeelde verdieping bij één idee
 //   POST /ideely/ai                       algemene AI-aanvraag (voorstellen, eigen boeken, artikelen)
 //   GET  /ideely/go?id=&lang=&t=         koopknop: klik tellen en doorsturen naar de boekwinkel
+//   POST /ideely/ev                      anonieme gebruiksmeting (willekeurige app-code, geen persoonsgegevens)
 // Geheimen (Supabase → Edge Functions → Secrets): ANTHROPIC_API_KEY, optioneel MODEL_DEFAULT, MODEL_QUICK,
 // RATE_PER_HOUR, RATE_PER_DAY, BOL_SITE_ID, AMAZON_TAG_DE, AMAZON_TAG_EN.
 // SUPABASE_URL en SUPABASE_SERVICE_ROLE_KEY zet Supabase zelf.
@@ -248,6 +249,24 @@ async function routeGo(req, q) {
   return new Response(null, { status: 302, headers: { location: url, "cache-control": "no-store", "referrer-policy": "no-referrer" } });
 }
 
+// ---------- anonieme meting ----------
+const EVENTS = new Set(["open", "onboarded", "book_open", "book_done", "deep", "save", "paywall", "buy", "restore"]);
+const evHits = new Map();
+async function routeEv(req) {
+  if (req.method !== "POST") return json(req, 405, { error: "method_not_allowed" });
+  if (!allowed(req)) return json(req, 403, { error: "forbidden" });
+  const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "onbekend", now = Date.now();
+  const list = (evHits.get(ip) || []).filter((t) => now - t < 3600e3);
+  if (list.length >= 300) return json(req, 429, { error: "rate_limited" });
+  list.push(now); evHits.set(ip, list);
+  let b = {}; try { b = await req.json(); } catch {}
+  const uid = String(b.uid || "").slice(0, 40), ev = String(b.ev || "");
+  if (!/^[a-z0-9-]{8,40}$/i.test(uid) || !EVENTS.has(ev)) return json(req, 400, { error: "invalid_request" });
+  const clip = (v, n) => (v == null ? null : String(v).slice(0, n));
+  await storePut("events", { uid, ev, book: clip(b.book, 120), lang: clip(b.lang, 5), plat: clip(b.plat, 10), ver: clip(b.ver, 20) });
+  return new Response(null, { status: 204, headers: corsHeaders(req) });
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(req) });
   const u = new URL(req.url);
@@ -257,6 +276,7 @@ Deno.serve(async (req) => {
     if (route === "deep") return await routeDeep(req, u.searchParams);
     if (route === "ai") return await routeAi(req);
     if (route === "go") return await routeGo(req, u.searchParams);
+    if (route === "ev") return await routeEv(req);
     if (route === "ideely") return json(req, 200, { ok: true, service: "ideely" });
     return json(req, 404, { error: "not_found" });
   } catch (e) {
