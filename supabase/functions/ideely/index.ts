@@ -27,7 +27,8 @@ async function books() {
 // ---------- herkomst en CORS ----------
 const ORIGINS = [
   "https://localhost", "capacitor://localhost", "http://localhost", "ionic://localhost", // app op de telefoon
-  "https://rhonean.github.io",                                                            // webversie
+  "https://rhonean.github.io", "https://ideely.nl", "https://www.ideely.nl",              // website en webversie
+  "https://ideely.online", "https://www.ideely.online",
   "https://ideely.vercel.app", "https://ideeenstash.vercel.app",                          // oude webversie (overgang)
 ];
 const allowed = (req) => {

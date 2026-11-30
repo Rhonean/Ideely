@@ -1,10 +1,10 @@
-# Publiceert de webversie en de voorwaarden/privacy op GitHub Pages (gratis).
+# Publiceert de website (ideely.nl), de webversie van de app (/app/) en voorwaarden/privacy op GitHub Pages (gratis).
 # Eenmalig instellen: repository → Settings → Pages → Source: "GitHub Actions".
 name: Webversie op GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ["index.html", "voorwaarden.html", "privacy.html", "sw.js", "manifest.webmanifest", "icon*", ".github/workflows/pages.yml"]
+    paths: ["index.html", "site/**", "voorwaarden.html", "privacy.html", "sw.js", "manifest.webmanifest", "icon*", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,8 +23,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Site samenstellen
         run: |
-          mkdir -p _site
-          cp index.html voorwaarden.html privacy.html sw.js manifest.webmanifest icon.svg icon-180.png icon-192.png icon-512.png _site/
+          mkdir -p _site/app
+          cp -r site/. _site/
+          cp voorwaarden.html privacy.html _site/
+          cp index.html sw.js manifest.webmanifest icon.svg icon-180.png icon-192.png icon-512.png _site/app/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
