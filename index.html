@@ -1058,7 +1058,8 @@ function track(ev,book){try{
 /* Eén keer per dag "open" */
 function trackOpen(){const d=dayKey();if(S.prof.lastOpen!==d){S.prof.lastOpen=d;profChanged();track("open")}}
 // Publieke SDK-sleutels van RevenueCat (geen geheimen). Leeg = abonnementen nog niet actief: alles blijft gratis.
-const RC_KEYS={android:"",ios:""};
+/* Openbare SDK-sleutels van RevenueCat (geen geheim; ze staan altijd in de app) */
+const RC_KEYS={android:"goog_TCDTWrWrewaQueEjuicriiLPHAw",ios:""};
 const RC_ENTITLEMENT="premium";
 const GATED=NATIVE&&!!RC_KEYS[PLATFORM];
 let PREMIUM=(()=>{try{return localStorage.getItem("ideely-premium")==="1"}catch{return false}})();
@@ -1092,7 +1093,8 @@ function pkg(type){return pwOffer?.availablePackages?.find(p=>p.packageType===ty
 function renderPaywall(reason){
   const goals=(S.prof.goals||[]).map(g=>GOALS.find(x=>x.id===g)?.label.toLowerCase()).filter(Boolean).slice(0,2);
   const yr=pkg("ANNUAL"),mo=pkg("MONTHLY");
-  const trial=yr?.product?.introPrice?.price===0||!!yr?.product?.introPrice&&!yr.product.introPrice.price;
+  /* Proefperiode: Apple geeft die als introPrice, Google Play als gratis fase in de standaardoptie */
+  const trial=yr?.product?.introPrice?.price===0||!!yr?.product?.introPrice&&!yr.product.introPrice.price||!!yr?.product?.defaultOption?.freePhase;
   const perMonth=yr?.product?.price?(yr.product.price/12).toLocaleString(LOCALE,{style:"currency",currency:yr.product.currencyCode||"EUR"}):"";
   const avail=!!(yr||mo);
   const sel=pwPick==="ANNUAL"?yr:mo;
