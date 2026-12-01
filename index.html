@@ -355,7 +355,8 @@ function lsSet(){try{localStorage.setItem("ideely",JSON.stringify({books:LOCAL?S
 (function(){const l=lsGet();if(l){S.books=l.books||[];S.saved=l.saved||[];S.deep=l.deep||{};S.shared=l.shared||{};Object.assign(S.prof,l.prof||{})}})();
 
 async function initStore(){
-  for(const b of ALL)if(b.lazy)applyShared(b,S.shared[SK(b.id)]);
+  /* Samenvattingen met minder dan 7 ideeën (oude, afgekapte versies) niet vasthouden: dan wordt de volledige opgehaald */
+  for(const b of ALL)if(b.lazy){const k=SK(b.id),d=S.shared[k];if(d&&d.known!==false&&(d.ideas||[]).length<7){const c={...S.shared};delete c[k];S.shared=c}else applyShared(b,d)}
   storeReady=true;render();
   if(!S.prof.onboarded)openOnboarding();else if(!S.prof.introSeen)openIntro();
 }
@@ -588,7 +589,7 @@ function renderIntro(){
         T("Bijblijven over technologie en economie, zonder stapel boeken","Keep up with technology and economics, without a pile of books","Bei Technologie und Wirtschaft am Ball bleiben, ohne Bücherstapel")])}
     </div>`;
   else if(i===1)body=`<h1>${T("Zo werkt Ideely","How Ideely works","So funktioniert Ideely")}</h1>
-    <p class="lede">${T("Elk boek bestaat uit acht korte kaarten. Zo ziet er een uit:","Every book is eight short cards. Here's one:","Jedes Buch besteht aus acht kurzen Karten. So sieht eine aus:")}</p>
+    <p class="lede">${T("Elk boek bestaat uit 7 tot 8 korte kaarten. Zo ziet er een uit:","Every book is 7 to 8 short cards. Here's one:","Jedes Buch besteht aus 7 bis 8 kurzen Karten. So sieht eine aus:")}</p>
     <div class="demo" style="--tc:var(--t1)"><div class="kicker">Atomic Habits · James Clear</div>
       <h3>${T("Systemen winnen van doelen","Systems beat goals","Systeme schlagen Ziele")}</h3>
       <p>${T("Winnaars en verliezers hebben vaak dezelfde doelen. Het verschil zit in je systeem: de kleine, dagelijkse gewoontes die je resultaat bepalen.","Winners and losers often share the same goals. The difference is your system: the small daily habits that shape your results.","Gewinner und Verlierer haben oft dieselben Ziele. Der Unterschied liegt im System: den kleinen täglichen Gewohnheiten, die dein Ergebnis bestimmen.")}</p>

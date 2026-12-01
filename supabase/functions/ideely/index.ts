@@ -153,13 +153,13 @@ async function routeBook(req, q) {
   if (limited(req)) return json(req, 429, { error: "rate_limited" });
 
   const warm = q.get("warm") === "1";
-  const up = await anthropicStream(summaryPrompt(book, lang), { tier: "default", maxTokens: 3500 });
+  const up = await anthropicStream(summaryPrompt(book, lang), { tier: "default", maxTokens: 6000 });
   if (!up.ok) return json(req, up.status, { error: up.error, message: up.message || "" });
   const finish = async (r) => {
     const { meta, ideas } = parseSummary(r.text);
     let data = null;
     if (meta && meta.known === false) data = { known: false, reason: String(meta.reason || "") };
-    else if (meta && ideas.length >= 5) data = { known: true, titleNl: meta.titleNl && meta.titleNl !== "null" ? String(meta.titleNl) : null, summary: String(meta.summary || ""), ideas };
+    else if (meta && ideas.length >= 7) data = { known: true, titleNl: meta.titleNl && meta.titleNl !== "null" ? String(meta.titleNl) : null, summary: String(meta.summary || ""), ideas };
     if (data) await storePut("summaries", { id: key, data });
     return data;
   };
