@@ -1,6 +1,6 @@
 // Ideely service worker: de webversie werkt ook offline (behalve de AI-functies).
 // Paden zijn relatief, zodat de site in een submap kan staan (GitHub Pages: /Ideely/).
-const CACHE = "ideely-v2";
+const CACHE = "ideely-v3";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-180.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
