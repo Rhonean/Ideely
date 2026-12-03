@@ -673,7 +673,7 @@ function renderOb(){
     const first=!obEdit;
     Object.assign(S.prof,{goals:d.goals,topics:d.topics,topicsCustom:d.custom,goal:d.goal,read:d.read,reminder:d.reminder,onboarded:true,introSeen:true});aiRecs=null;if(first)track("onboarded");
     profChanged(true);OB.hidden=true;tab="home";render();main.scrollTop=0;scheduleReminders();
-    if(first&&GATED&&!isPremium())openPaywall("onboarding");else toast(obEdit?T("Profiel opgeslagen","Profile saved","Profil gespeichert"):T("Veel leesplezier","Happy reading","Viel Spaß beim Lesen"))};
+    if(first&&GATED&&!isPremium())openPaywall("onboarding");else if(first&&testNotice()){}else toast(obEdit?T("Profiel opgeslagen","Profile saved","Profil gespeichert"):T("Veel leesplezier","Happy reading","Viel Spaß beim Lesen"))};
 }
 
 /* ---------- Claude: aanbevelingen en genereren ---------- */
@@ -1053,7 +1053,7 @@ const PLUG=n=>(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plug
 const PLATFORM=NATIVE?window.Capacitor.getPlatform():"web";
 /* Anonieme meting: een willekeurige app-code (geen naam, e-mail of toestel-ID) en wat er gebeurt,
    zodat we zien of mensen blijven lezen. Niets wordt gekoppeld aan wie je bent. */
-const APP_VER="1.0.5";
+const APP_VER="1.0.6";
 function track(ev,book){try{
   if(!S.prof.uid){S.prof.uid=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));profChanged()}
   fetch(API+"/ev",{method:"POST",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({uid:S.prof.uid,ev,book:book||null,lang:LANG,plat:PLATFORM,ver:APP_VER})}).catch(()=>{});
@@ -1067,7 +1067,21 @@ const RC_ENTITLEMENT="premium";
 const GATED=NATIVE&&!!RC_KEYS[PLATFORM];
 let PREMIUM=(()=>{try{return localStorage.getItem("ideely-premium")==="1"}catch{return false}})();
 function setPremium(v){PREMIUM=!!v;try{localStorage.setItem("ideely-premium",v?"1":"0")}catch{}render()}
-function isPremium(){return !GATED||PREMIUM}
+/* Gesloten test: tot en met deze datum is Premium gratis in de Play-versie. Vóór de productieversie weghalen of vervroegen. */
+const TEST_FREE_UNTIL="2027-01-31";
+function testFree(){return GATED&&Date.now()<=Date.parse(TEST_FREE_UNTIL+"T23:59:59")}
+function isPremium(){return !GATED||PREMIUM||testFree()}
+function testNotice(){
+  if(!testFree()||PREMIUM||S.prof.testNotice)return false;
+  S.prof.testNotice=1;profChanged();
+  const end=new Date(TEST_FREE_UNTIL).toLocaleDateString(LOCALE,{day:"numeric",month:"long"});
+  PW.hidden=false;PW.innerHTML=`<div class="ob-in"><div class="ob-top"><span class="prem-tag">${T("Testversie","Test version","Testversion")}</span></div>
+    <h1>${T("Bedankt dat je test!","Thanks for testing!","Danke fürs Testen!")}</h1>
+    <p class="lede">${T(`Tijdens de testperiode is Premium gratis, tot en met ${end}. Lees zoveel boeken als je wilt en open bij elk idee de verdieping.`,`During the test period Premium is free, until ${end}. Read as many books as you like and open the deep dive on every idea.`,`Während der Testphase ist Premium kostenlos, bis ${end}. Lies so viele Bücher, wie du willst, und öffne zu jeder Idee die Vertiefung.`)}</p>
+    <p class="lede">${T("Laat je weten wat je ervan vindt? Mail naar info@ideely.nl of stuur een appje aan Sjoerd.","Tell us what you think? Email info@ideely.nl.","Sag uns, was du denkst? Schreib an info@ideely.nl.")}</p></div>
+    <div class="ob-foot"><button class="btn wide" id="tfok">${T("Aan de slag","Let's go","Los geht's")}</button></div>`;
+  document.getElementById("tfok").onclick=closePaywall;return true;
+}
 const FREE_NEW_PER_DAY=1;
 function mayOpen(b){
   if(isPremium())return true;
@@ -1206,7 +1220,7 @@ function initNative(){
 
 let toastT;function toast(m){const el=document.getElementById("toast");el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2600)}
 
-render();initStore();initNative();trackOpen();
+render();initStore();initNative();trackOpen();if(S.prof.onboarded)setTimeout(testNotice,600);
 if(!NATIVE&&"serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>
