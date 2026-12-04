@@ -1047,7 +1047,7 @@ const PLUG=n=>(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plug
 const PLATFORM=NATIVE?window.Capacitor.getPlatform():"web";
 /* Anonieme meting: een willekeurige app-code (geen naam, e-mail of toestel-ID) en wat er gebeurt,
    zodat we zien of mensen blijven lezen. Niets wordt gekoppeld aan wie je bent. */
-const APP_VER="1.0.7";
+const APP_VER="1.0.8";
 function track(ev,book){try{
   if(!S.prof.uid){S.prof.uid=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));profChanged()}
   fetch(API+"/ev",{method:"POST",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({uid:S.prof.uid,ev,book:book||null,lang:LANG,plat:PLATFORM,ver:APP_VER})}).catch(()=>{});
