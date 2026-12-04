@@ -1,0 +1,31 @@
+# Haalt de verlengde, gecontroleerde kaarten van de handgeschreven boeken op uit Supabase
+# en zet ze klaar op de branch expanded-cards (ter controle; daarna samenvoegen met main).
+name: Verlengde kaarten ophalen
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["apply-expanded.txt"]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Export ophalen (openbare sleutel; de functie geeft alleen de kaartteksten)
+        run: |
+          curl -sf -X POST "https://uqyeqahgclcprmnuzveq.supabase.co/rest/v1/rpc/expanded_handwritten" \
+            -H "apikey: sb_publishable_uTlhhg0LBvjBoxWroskYRw_y9a9zSl5" \
+            -H "content-type: application/json" -d '{}' -o expanded.json
+          node -e "console.log(Object.keys(require('./expanded.json')).length+' boeken')"
+      - run: node scripts/apply-expanded.mjs expanded.json
+      - name: Op branch expanded-cards zetten
+        run: |
+          git config user.name "ideely-bot"; git config user.email "info@ideely.nl"
+          git checkout -B expanded-cards
+          git add index.html data/books.json api/_lib/books.js
+          git commit -m "Verlengde kaarten handgeschreven boeken (gecontroleerd)" || echo "geen wijzigingen"
+          git push -f origin expanded-cards

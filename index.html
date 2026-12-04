@@ -358,7 +358,7 @@ function lsSet(){try{localStorage.setItem("ideely",JSON.stringify({books:LOCAL?S
 
 async function initStore(){
   /* Samenvattingen met minder dan 7 ideeën (oude, afgekapte versies) niet vasthouden: dan wordt de volledige opgehaald */
-  for(const b of ALL)if(b.lazy){const k=SK(b.id),d=S.shared[k];if(d&&d.known!==false&&(d.ideas||[]).length<7){const c={...S.shared};delete c[k];S.shared=c}else applyShared(b,d)}
+  for(const b of ALL)if(b.lazy){const k=SK(b.id),d=S.shared[k];if(d&&d.known!==false&&((d.ideas||[]).length<7||!d.v)){const c={...S.shared};delete c[k];S.shared=c}else applyShared(b,d)}
   storeReady=true;render();
   if(!S.prof.onboarded)openOnboarding();else if(!S.prof.introSeen)openIntro();
 }
@@ -864,7 +864,7 @@ function coverInner(b){return `<div class="kicker">${esc(tn(b.topic))} · ${b.li
   <h1>${esc(b.titleNl||b.title)}</h1>
   <p class="meta">${b.titleNl?esc(b.title)+"<br>":""}${esc(b.author||"")}${b.year?" · "+esc(b.year):""}${b.source?" · "+esc(b.source):""}</p>
   ${b.summary?`<p>${esc(b.summary)}</p>`:""}
-  <div class="hint">${T("Swipe naar links om te beginnen →","Swipe left to start →","Nach links wischen, um zu beginnen →")}</div>
+  ${b.live&&!b.ideas.length?`<p class="hint"><span class="spin"></span>${T("De samenvatting wordt geschreven en op juistheid gecontroleerd. Dat duurt ongeveer een minuut; daarna staat hij voor iedereen klaar.","The summary is being written and checked for accuracy. This takes about a minute; after that it's ready for everyone.","Die Zusammenfassung wird geschrieben und auf Richtigkeit geprüft. Das dauert etwa eine Minute; danach steht sie für alle bereit.")}</p>`:`<div class="hint">${T("Swipe naar links om te beginnen →","Swipe left to start →","Nach links wischen, um zu beginnen →")}</div>`}
   ${canBuy(b)&&b.ideas.length?`<a class="buylink" href="${buyUrl(b)}" target="_blank" rel="noopener sponsored">${T("Hele boek kopen bij ","Buy the full book at ","Ganzes Buch kaufen bei ")}${STORE} ↗</a>`:""}
   ${!b.catalog&&!b.lazy&&!b.live?`<div class="acts"><button id="rdel">${T("Verwijder uit bibliotheek","Remove from library","Aus Bibliothek entfernen")}</button></div>`:""}`}
 function endInner(b){return b.live?`<div class="kicker">${T("Even geduld","One moment","Einen Moment")}</div><h2><span class="spin"></span>${T("Volgende ideeën worden geschreven…","More ideas are being written…","Weitere Ideen werden geschrieben…")}</h2><p>${T("Swipe zo terug om verder te lezen.","Swipe back in a moment to keep reading.","Wische gleich zurück, um weiterzulesen.")}</p>`

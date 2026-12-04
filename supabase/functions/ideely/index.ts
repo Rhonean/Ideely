@@ -6,10 +6,12 @@
 //   POST /ideely/ai                       algemene AI-aanvraag (voorstellen, eigen boeken, artikelen)
 //   GET  /ideely/go?id=&lang=&t=         koopknop: klik tellen en doorsturen naar de boekwinkel
 //   POST /ideely/ev                      anonieme gebruiksmeting (willekeurige app-code, geen persoonsgegevens)
+//   POST /ideely/batch                   achtergrondtaak (alleen met de sleutel uit tabel batch_config)
+// Elke nieuwe samenvatting wordt na het schrijven gecontroleerd op juistheid (MODEL_CHECK) voordat hij wordt opgeslagen.
 // Geheimen (Supabase → Edge Functions → Secrets): ANTHROPIC_API_KEY, optioneel MODEL_DEFAULT, MODEL_QUICK,
 // RATE_PER_HOUR, RATE_PER_DAY, BOL_SITE_ID, AMAZON_TAG_DE, AMAZON_TAG_EN.
 // SUPABASE_URL en SUPABASE_SERVICE_ROLE_KEY zet Supabase zelf.
-import { summaryPrompt, deepPrompt, parseSummary, langOf } from "./prompts.js";
+import { summaryPrompt, deepPrompt, parseSummary, langOf, expandPrompt, checkPrompt, parseIdeas, applyFixes } from "./prompts.js";
 
 const env = (k, d = "") => Deno.env.get(k) || d;
 const BOOKS_URL = "https://raw.githubusercontent.com/Rhonean/Ideely/main/data/books.json";
@@ -65,17 +67,18 @@ function limited(req) {
 
 // ---------- Anthropic ----------
 const SYSTEM = "Je bent de schrijver van Ideely, een leesapp met korte kernideeën uit boeken. Volg het gevraagde antwoordformaat precies. Verzin nooit feiten, cijfers, citaten of namen.";
-const model = (tier) => tier === "quick" ? env("MODEL_QUICK", "claude-haiku-5-5") : env("MODEL_DEFAULT", "claude-sonnet-5-5");
+const model = (tier) => tier === "quick" ? env("MODEL_QUICK", "claude-haiku-5-5") : tier === "check" ? env("MODEL_CHECK", "claude-opus-5-5") : env("MODEL_DEFAULT", "claude-sonnet-5-5");
 
 async function anthropicStream(prompt, { tier = "default", maxTokens = 2000 } = {}) {
   const key = env("ANTHROPIC_API_KEY");
   if (!key) return { ok: false, status: 503, error: "not_configured" };
-  let up;
+  // Sonnet 5.5 denkt standaard eerst na (telt mee in max_tokens); voor schrijfwerk zetten we dat uit.
+  const m = model(tier); let up;
   try {
     up = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({ model: model(tier), max_tokens: maxTokens, stream: true, system: SYSTEM, messages: [{ role: "user", content: prompt }] }),
+      body: JSON.stringify({ model: m, max_tokens: maxTokens, stream: true, system: SYSTEM, messages: [{ role: "user", content: prompt }], ...(/sonnet-5/.test(m) ? { thinking: { type: "between_tools" } } : {}) }),
     });
   } catch { return { ok: false, status: 502, error: "upstream_error" }; }
   if (!up.ok) {
@@ -140,6 +143,39 @@ async function storePut(table, row) {
   } catch { return false; }
 }
 
+// Volledig (niet-gestreamd) tekstantwoord.
+async function anthropicText(prompt, opts) {
+  const up = await anthropicStream(prompt, opts);
+  if (!up.ok) return { ok: false, status: up.status, error: up.error, message: up.message || "" };
+  const r = await pump(up.reader, () => {});
+  if (r.error) return { ok: false, status: 502, error: "upstream_error", message: r.error };
+  return { ok: true, text: r.text, stop: r.stop };
+}
+// Schrijven + controleren. Geeft {ok, data} of {ok:false, status, error}.
+async function makeSummary(book, lang) {
+  const g = await anthropicText(summaryPrompt(book, lang), { tier: "default", maxTokens: 8000 });
+  if (!g.ok) return g;
+  const { meta, ideas } = parseSummary(g.text);
+  if (meta && meta.known === false) return { ok: true, data: { known: false, reason: String(meta.reason || "") } };
+  if (!meta || ideas.length < 7) return { ok: false, status: 502, error: "upstream_error", message: "te weinig ideeën" };
+  const summary = String(meta.summary || "");
+  const c = await anthropicText(checkPrompt(book, summary, ideas, lang), { tier: "check", maxTokens: 12000 });
+  if (!c.ok) return c;
+  const f = applyFixes(c.text, ideas, summary);
+  if (f.failed) return { ok: false, status: 502, error: "upstream_error", message: "controle onleesbaar" };
+  if (f.reject) return { ok: true, data: { known: false, reason: "Niet betrouwbaar genoeg na controle." }, fixes: f.applied };
+  return { ok: true, fixes: f.applied, data: { v: 2, known: true, titleNl: meta.titleNl && meta.titleNl !== "null" ? String(meta.titleNl) : null, summary: f.summary, ideas: f.ideas } };
+}
+async function storeDelete(table, query) {
+  if (!SB_URL || !SB_KEY) return false;
+  try { const r = await fetch(`${SB_URL}/rest/v1/${table}?${query}`, { method: "DELETE", headers: { apikey: SB_KEY, authorization: `Bearer ${SB_KEY}` } }); return r.ok; } catch { return false; }
+}
+async function storePatch(table, query, row) {
+  if (!SB_URL || !SB_KEY) return false;
+  try { const r = await fetch(`${SB_URL}/rest/v1/${table}?${query}`, { method: "PATCH", headers: { apikey: SB_KEY, authorization: `Bearer ${SB_KEY}`, "content-type": "application/json", prefer: "return=minimal" }, body: JSON.stringify(row) }); return r.ok; } catch { return false; }
+}
+const deepKeys = (sid) => Array.from({ length: 10 }, (_, i) => `"${sid}_${i}"`).join(",");
+
 // ---------- routes ----------
 async function routeBook(req, q) {
   const { LIST, HANDWRITTEN } = await books();
@@ -152,29 +188,10 @@ async function routeBook(req, q) {
   if (!allowed(req)) return json(req, 403, { error: "forbidden" });
   if (limited(req)) return json(req, 429, { error: "rate_limited" });
 
-  const warm = q.get("warm") === "1";
-  const up = await anthropicStream(summaryPrompt(book, lang), { tier: "default", maxTokens: 6000 });
-  if (!up.ok) return json(req, up.status, { error: up.error, message: up.message || "" });
-  const finish = async (r) => {
-    const { meta, ideas } = parseSummary(r.text);
-    let data = null;
-    if (meta && meta.known === false) data = { known: false, reason: String(meta.reason || "") };
-    else if (meta && ideas.length >= 7) data = { known: true, titleNl: meta.titleNl && meta.titleNl !== "null" ? String(meta.titleNl) : null, summary: String(meta.summary || ""), ideas };
-    if (data) await storePut("summaries", { id: key, data });
-    return data;
-  };
-  if (warm) {
-    const r = await pump(up.reader, () => {});
-    if (r.error) return json(req, 502, { error: "upstream_error" });
-    const data = await finish(r);
-    return data ? json(req, 200, { cached: false, data }) : json(req, 502, { error: "upstream_error" });
-  }
-  return streamText(req, async (write) => {
-    const r = await pump(up.reader, write);
-    if (r.error) return "\u0000ERR:" + r.error;
-    await finish(r);
-    return r.stop === "max_tokens" ? "\u0000TRUNC" : "";
-  });
+  const r = await makeSummary(book, lang);
+  if (!r.ok) return json(req, r.status || 502, { error: r.error || "upstream_error", message: r.message || "" });
+  await storePut("summaries", { id: key, data: r.data });
+  return json(req, 200, { cached: false, data: r.data });
 }
 
 function cutToSentence(t) {
@@ -250,6 +267,49 @@ async function routeGo(req, q) {
   return new Response(null, { status: 302, headers: { location: url, "cache-control": "no-store", "referrer-policy": "no-referrer" } });
 }
 
+// ---------- achtergrondtaak: kaarten verlengen en opnieuw schrijven ----------
+async function routeBatch(req) {
+  if (req.method !== "POST") return json(req, 405, { error: "method_not_allowed" });
+  const cfg = await storeGet("batch_config", "id", "main");
+  if (!cfg?.key || req.headers.get("x-batch-key") !== cfg.key) return json(req, 403, { error: "forbidden" });
+  let item = null;
+  try {
+    const r = await fetch(`${SB_URL}/rest/v1/rpc/claim_batch`, { method: "POST", headers: { apikey: SB_KEY, authorization: `Bearer ${SB_KEY}`, "content-type": "application/json" }, body: "{}" });
+    const rows = r.ok ? await r.json() : []; item = Array.isArray(rows) ? rows[0] : rows;
+  } catch {}
+  if (!item?.id) return json(req, 200, { idle: true });
+  const q = `id=eq.${encodeURIComponent(item.id)}`;
+  const fail = async (msg) => { await storePatch("batch_queue", q, { status: (item.tries || 0) + 1 >= 3 ? "failed" : "pending", tries: (item.tries || 0) + 1, error: String(msg || "").slice(0, 300), updated_at: new Date().toISOString() }); return json(req, 200, { id: item.id, error: msg }); };
+  try {
+    const { LIST, HANDWRITTEN } = await books();
+    if (item.kind === "regen") {
+      const [id, l] = item.id.split("@"); const lang = langOf(l || "nl");
+      const book = LIST[id] || HANDWRITTEN[id]; if (!book) return await fail("boek onbekend");
+      const r = await makeSummary(book, lang); if (!r.ok) return await fail(r.message || r.error);
+      await storePut("summaries", { id: item.id, data: r.data });
+      await storeDelete("deep", `key=in.(${deepKeys(item.id)})`);
+      await storePatch("batch_queue", q, { status: "done", result: { known: r.data.known, n: r.data.ideas?.length || 0 }, fixes: r.fixes || [], error: null, updated_at: new Date().toISOString() });
+      return json(req, 200, { id: item.id, done: true });
+    }
+    if (item.kind === "expand") {
+      const book = item.input?.book, old = item.input?.ideas || [], lang = langOf(item.input?.lang || "nl");
+      const g = await anthropicText(expandPrompt(book, old, lang), { tier: "default", maxTokens: 8000 });
+      if (!g.ok) return await fail(g.message || g.error);
+      const ideas = parseIdeas(g.text);
+      if (ideas.length !== old.length) return await fail(`aantal kaarten ${ideas.length}/${old.length} (${g.stop}) ${String(g.text).slice(0, 220)}`);
+      ideas.forEach((x, i) => { x.title = old[i].title; x.apply = old[i].apply || ""; });
+      const c = await anthropicText(checkPrompt(book, "", ideas, lang), { tier: "check", maxTokens: 12000 });
+      if (!c.ok) return await fail(c.message || c.error);
+      const f = applyFixes(c.text, ideas, "");
+      if (f.failed) return await fail("controle onleesbaar");
+      if (f.reject) return await fail("afgekeurd door controle");
+      await storePatch("batch_queue", q, { status: "done", result: { ideas: f.ideas }, fixes: f.applied, error: null, updated_at: new Date().toISOString() });
+      return json(req, 200, { id: item.id, done: true });
+    }
+    return await fail("onbekende taak");
+  } catch (e) { return await fail("serverfout"); }
+}
+
 // ---------- anonieme meting ----------
 const EVENTS = new Set(["open", "onboarded", "book_open", "book_done", "deep", "save", "paywall", "buy", "restore"]);
 const evHits = new Map();
@@ -278,6 +338,7 @@ Deno.serve(async (req) => {
     if (route === "ai") return await routeAi(req);
     if (route === "go") return await routeGo(req, u.searchParams);
     if (route === "ev") return await routeEv(req);
+    if (route === "batch") return await routeBatch(req);
     if (route === "ideely") return json(req, 200, { ok: true, service: "ideely" });
     return json(req, 404, { error: "not_found" });
   } catch (e) {
