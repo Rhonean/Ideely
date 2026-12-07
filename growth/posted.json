@@ -1,1 +1,16 @@
-[]
+[
+ {
+  "datum": "2026-12-08",
+  "boek": "c-atomic-habits",
+  "idee": 2,
+  "titel": "Verander je identiteit",
+  "slug": "atomic-habits-james-clear",
+  "afbeelding": "https://ideely.nl/deel/2026-12-08.png",
+  "buffer": {
+   "linkedin": "6b171079ba6b7cd97f666213",
+   "instagram": "6b1710799b6489a2147bfcc2",
+   "threads": "6b17107a9349c7f92be03b9f"
+  },
+  "status": "concept"
+ }
+]
