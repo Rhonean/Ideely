@@ -11,7 +11,7 @@ Tot en met **2026-12-21** worden posts als **concept** klaargezet; Sjoerd keurt 
 ## Dagelijkse taak
 1. Lees `growth/posted.json` (welke boeken/ideeën al gebruikt zijn) en `growth/learnings.md` (wat werkt).
 2. Kies één idee uit een boek met een openbare boekpagina (catalogus in `index.html`, `id="catalog"`; slug via `node scripts/build-book-pages.mjs /tmp/x` → `/tmp/x/boek-slugs.json`). Geen boek twee keer binnen 30 dagen; wissel onderwerpen af; volg de lessen uit learnings.md.
-3. Maak de afbeelding: `python3 scripts/share_image.py --title … --body … --book … --author … --out site/deel/<datum>.png` (map `site/deel/` aanmaken als die er niet is). Commit + push; de afbeelding staat na ±2 minuten op `https://ideely.nl/deel/<datum>.png`.
+3. Maak de afbeelding: `python3 scripts/share_image.py --title … --body … --book … --author … --out site/deel/<datum>.png` (map `site/deel/` aanmaken als die er niet is). Commit + push. Een push start de website-deploy niet altijd vanzelf: start hem daarom altijd met `gh api -X POST repos/Rhonean/Ideely/actions/workflows/pages.yml/dispatches -f ref=main` en wacht tot `https://ideely.nl/deel/<datum>.png` bereikbaar is (via WebFetch of de status van de run). Lukt de deploy niet (bijv. 'startup failure' door een storing bij GitHub), probeer het na 10 minuten nog één keer; lukt het dan nog niet, sla Instagram die dag over en meld het.
 4. Schrijf per kanaal een tekst in het Nederlands, in eigen woorden, gebaseerd op de kaarttekst (geen nieuwe feiten toevoegen):
    - **LinkedIn**: haak in de eerste zin, 80–150 woorden, het idee + één toepassing, eindig met link `https://ideely.nl/boek/<slug>/?utm_source=linkedin&utm_campaign=dagidee`. 3 hashtags max.
    - **Instagram**: afbeelding + korte caption (40–80 woorden), "Link in bio", 5–8 hashtags.
@@ -27,5 +27,12 @@ Nooit: reageren op anderen, volgen, DM's sturen, advertenties, of iets plaatsen 
 4. Werk `growth/learnings.md` bij met wat aantoonbaar werkt (onderwerp, haak, tijdstip, formaat).
 5. Push, en stuur Sjoerd een korte samenvatting (5 regels) met de link naar het rapport op GitHub.
 
+## Buffer
+- Organisatie: "My organization" (id 6b17070df2d27fa521ad8b4f), tijdzone Europe/Amsterdam. Gratis plan: 3 kanalen, max. 10 ingeplande posts tegelijk.
+- Kanalen: Instagram `idee.ly`, LinkedIn-pagina Ideely (linkedin.com/company/ideeely), Threads `idee.ly`. Kanaal-id's altijd ophalen met list_channels; nooit raden.
+- Goedkeuringsperiode: maak posts met `saveToDraft: true` (concept), `schedulingType: automatic`, `mode: customScheduled` met `dueAt` op het tijdslot. Sjoerd keurt ze goed in Buffer.
+- Zijn er (nog) geen kanalen gekoppeld, maak dan alleen de teksten en afbeelding en meld dat.
+
 ## Besluiten
-- 2026-12-07: kanalen LinkedIn-pagina Ideely, Instagram, Threads/Bluesky; eerste 2 weken goedkeuren.
+- 2026-12-07: kanalen LinkedIn-pagina Ideely, Instagram (idee.ly), Threads (idee.ly); eerste 2 weken goedkeuren (concepten t/m 2026-12-21).
+- 2026-12-07: dagelijkse taak om 06:52, weekrapport maandag 07:41 (Europe/Amsterdam), door Sjoerd bevestigd.
