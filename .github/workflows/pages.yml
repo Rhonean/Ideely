@@ -4,7 +4,7 @@ name: Webversie op GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ["index.html", "site/**", "voorwaarden.html", "privacy.html", "sw.js", "manifest.webmanifest", "icon*", ".github/workflows/pages.yml"]
+    paths: ["index.html", "site/**", "scripts/build-book-pages.mjs", "voorwaarden.html", "privacy.html", "sw.js", "manifest.webmanifest", "icon*", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,6 +27,7 @@ jobs:
           cp -r site/. _site/
           cp voorwaarden.html privacy.html _site/
           cp index.html sw.js manifest.webmanifest icon.svg icon-180.png icon-192.png icon-512.png _site/app/
+          node scripts/build-book-pages.mjs _site
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4

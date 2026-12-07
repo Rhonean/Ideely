@@ -667,7 +667,7 @@ function renderOb(){
     const first=!obEdit;
     Object.assign(S.prof,{goals:d.goals,topics:d.topics,topicsCustom:d.custom,goal:d.goal,read:d.read,reminder:d.reminder,onboarded:true,introSeen:true});aiRecs=null;if(first)track("onboarded");
     profChanged(true);OB.hidden=true;tab="home";render();main.scrollTop=0;scheduleReminders();
-    if(first&&GATED&&!isPremium())openPaywall("onboarding");else if(first&&testNotice()){}else toast(obEdit?T("Profiel opgeslagen","Profile saved","Profil gespeichert"):T("Veel leesplezier","Happy reading","Viel Spaß beim Lesen"))};
+    if(first&&openPending()){}else if(first&&GATED&&!isPremium())openPaywall("onboarding");else if(first&&testNotice()){}else toast(obEdit?T("Profiel opgeslagen","Profile saved","Profil gespeichert"):T("Veel leesplezier","Happy reading","Viel Spaß beim Lesen"))};
 }
 
 /* ---------- Claude: aanbevelingen en genereren ---------- */
@@ -1214,7 +1214,10 @@ function initNative(){
 
 let toastT;function toast(m){const el=document.getElementById("toast");el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2600)}
 
-render();initStore();initNative();trackOpen();if(S.prof.onboarded)setTimeout(testNotice,600);
+/* Link vanaf een boekpagina op ideely.nl: /app/?boek=<id>. Nog geen profiel? Dan na de start openen. */
+let PENDING_BOOK=null;try{const q=new URLSearchParams(location.search).get("boek");if(q&&ALL.some(b=>b.id===q))PENDING_BOOK=q;if(q)history.replaceState(null,"",location.pathname)}catch(e){}
+function openPending(){if(!PENDING_BOOK)return false;const id=PENDING_BOOK;PENDING_BOOK=null;setTimeout(()=>openReader(id),300);return true}
+render();initStore();initNative();trackOpen();if(S.prof.onboarded){if(!openPending())setTimeout(testNotice,600)}
 if(!NATIVE&&"serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>
