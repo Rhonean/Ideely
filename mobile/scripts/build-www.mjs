@@ -10,6 +10,22 @@ fs.mkdirSync(out, { recursive: true });
 for (const f of ["index.html", "icon.svg", "icon-192.png", "icon-512.png"]) {
   fs.copyFileSync(path.join(root, f), path.join(out, f));
 }
+// Versie uit de release (VERSION_NAME) in de app zetten; vanaf 1.1.0 is het de productieversie zonder gratis testperiode.
+{
+  const v = process.env.VERSION_NAME || "";
+  const p = path.join(out, "index.html");
+  let html = fs.readFileSync(p, "utf8");
+  if (/^\d+\.\d+\.\d+$/.test(v)) {
+    html = html.replace(/const APP_VER="[^"]*";/, `const APP_VER="${v}";`);
+    const [ma, mi] = v.split(".").map(Number);
+    if (ma > 1 || (ma === 1 && mi >= 1)) {
+      const prod = html.replace("const TEST_PHASE=true;", "const TEST_PHASE=false;");
+      if (prod === html) throw new Error("TEST_PHASE niet gevonden");
+      html = prod; console.log(`productieversie ${v}: gratis testperiode uit voor nieuwe gebruikers`);
+    }
+    fs.writeFileSync(p, html);
+  }
+}
 if (process.env.IDEELY_BUILD === "test") {
   const p = path.join(out, "index.html");
   const html = fs.readFileSync(p, "utf8");

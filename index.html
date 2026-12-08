@@ -1063,10 +1063,13 @@ let PREMIUM=(()=>{try{return localStorage.getItem("ideely-premium")==="1"}catch{
 function setPremium(v){PREMIUM=!!v;try{localStorage.setItem("ideely-premium",v?"1":"0")}catch{}render()}
 /* Gesloten test: tot en met deze datum is Premium gratis in de Play-versie. Vóór de productieversie weghalen of vervroegen. */
 const TEST_FREE_UNTIL="2027-01-31";
-function testFree(){return GATED&&Date.now()<=Date.parse(TEST_FREE_UNTIL+"T23:59:59")}
+/* TEST_PHASE: true in de gesloten test. In de productieversie (vanaf 1.1.0) zet de build dit op false:
+   nieuwe gebruikers krijgen dan de gewone betaalmuur; wie als tester het testscherm al zag, houdt Premium tot TEST_FREE_UNTIL. */
+const TEST_PHASE=true;
+function testFree(){return GATED&&Date.now()<=Date.parse(TEST_FREE_UNTIL+"T23:59:59")&&(TEST_PHASE||!!S.prof.testNotice)}
 function isPremium(){return !GATED||PREMIUM||testFree()}
 function testNotice(){
-  if(!testFree()||PREMIUM||S.prof.testNotice)return false;
+  if(!TEST_PHASE||!testFree()||PREMIUM||S.prof.testNotice)return false;
   S.prof.testNotice=1;profChanged();
   const end=new Date(TEST_FREE_UNTIL).toLocaleDateString(LOCALE,{day:"numeric",month:"long"});
   PW.hidden=false;PW.innerHTML=`<div class="ob-in"><div class="ob-top"><span class="prem-tag">${T("Testversie","Test version","Testversion")}</span></div>
