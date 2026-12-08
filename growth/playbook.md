@@ -40,3 +40,4 @@ Nooit: reageren op anderen, volgen, DM's sturen, advertenties, of iets plaatsen 
 - 2026-12-07: TikTok @ideely toegevoegd; dagelijks een pakket op ideely.nl/tiktok/, handmatig geplaatst (account op naam van Sjoerd, zoon maakt/plaatst met toezicht van Sjoerd).
 - 2026-12-07: dagelijkse taak om 06:52, weekrapport maandag 07:41 (Europe/Amsterdam), door Sjoerd bevestigd.
 - 2026-12-08: Sjoerd: goedkeuren hoeft niet meer; posts direct automatisch inplannen volgens schema (vervangt de conceptperiode t/m 2026-12-21).
+- 2026-12-08: ideely.nl geverifieerd in Google Search Console (domein-property); sitemap ingediend, 100 pagina's gevonden. Search Console-cijfers zijn alleen via Sjoerd beschikbaar.
