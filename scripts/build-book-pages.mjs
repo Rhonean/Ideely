@@ -20,7 +20,11 @@ const head = (title, desc, url, extra = "") => `<!doctype html>
 const top = `<header class="top"><a class="brand" href="/">Ideely<span>.</span></a><a class="btn" href="/app/">Open de app</a></header>`;
 const foot = `<footer><p><a href="/">Ideely</a> · <a href="/boeken/">Alle boeken</a> · <a href="/privacy.html">Privacy</a> · <a href="/voorwaarden.html">Voorwaarden</a> · <a href="mailto:info@ideely.nl">info@ideely.nl</a></p>
 <p class="small">De samenvattingen zijn in eigen woorden geschreven en op juistheid gecontroleerd. Ze vervangen het boek niet; lees het origineel voor het volledige verhaal.</p></footer>
-<script>try{const p=new URLSearchParams(location.search);fetch("https://uqyeqahgclcprmnuzveq.supabase.co/functions/v1/ideely/ev",{method:"POST",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({uid:"site-"+Math.random().toString(36).slice(2,12),ev:"open",book:(location.pathname+(p.get("utm_source")?"?src="+p.get("utm_source"):"")).slice(0,120),lang:"nl",plat:"site",ver:"web"})})}catch(e){}</script>
+<script>try{const p=new URLSearchParams(location.search),k="ideely-src";let s=(p.get("utm_source")||p.get("src")||"").replace(/[^a-z0-9_-]/gi,"").slice(0,30).toLowerCase();
+try{if(s)sessionStorage.setItem(k,s);else s=sessionStorage.getItem(k)||""}catch(e){}
+const uid="site-"+Math.random().toString(36).slice(2,12),ev=(e,extra)=>fetch("https://uqyeqahgclcprmnuzveq.supabase.co/functions/v1/ideely/ev",{method:"POST",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({uid,ev:e,book:(location.pathname+(s?"?src="+s:"")+(extra||"")).slice(0,120),lang:"nl",plat:"site",ver:"web"})}).catch(()=>{});
+ev("open");
+document.querySelectorAll('a[href^="/app/"]').forEach(a=>{const u=new URL(a.href,location.origin);u.searchParams.set("src",s||"site");a.href=u.pathname+u.search;a.addEventListener("click",()=>ev("cta"))})}catch(e){}</script>
 </body></html>`;
 
 const books = CATALOG.filter((b) => b.summary && b.ideas?.length >= 5);
@@ -31,7 +35,7 @@ for (const b of books) {
   const title = `${b.title}${nl ? ` (${nl})` : ""} – samenvatting en kernideeën | Ideely`;
   const desc = `De ${b.ideas.length} kernideeën uit ${b.title} van ${b.author}, kort en helder in het Nederlands. ${b.summary}`.slice(0, 158);
   const ideas = b.ideas.map((x) => ({ t: x[0], b: x[1], a: x[2] }));
-  const app = `/app/?boek=${encodeURIComponent(b.id)}&utm_source=boekpagina`;
+  const app = `/app/?boek=${encodeURIComponent(b.id)}`;
   const ld = { "@context": "https://schema.org", "@type": "Article", headline: `${b.title} – samenvatting`, inLanguage: "nl", about: { "@type": "Book", name: b.title, author: { "@type": "Person", name: b.author }, ...(b.year > 0 ? { datePublished: String(b.year) } : {}) }, publisher: { "@type": "Organization", name: "Ideely", url: SITE }, mainEntityOfPage: url };
   const related = books.filter((x) => x !== b && x.topic === b.topic).slice(0, 6);
   const page = head(title, desc, url, `<script type="application/ld+json">${JSON.stringify(ld)}</script>`) + `<body>${top}

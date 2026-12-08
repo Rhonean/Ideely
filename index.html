@@ -665,7 +665,7 @@ function renderOb(){
   const cl=document.getElementById("obclose");if(cl)cl.onclick=()=>{OB.hidden=true};
   document.getElementById("obnext").onclick=()=>{if(!last){obStep++;OB.querySelector(".ob-in").scrollTop=0;renderOb();return}
     const first=!obEdit;
-    Object.assign(S.prof,{goals:d.goals,topics:d.topics,topicsCustom:d.custom,goal:d.goal,read:d.read,reminder:d.reminder,onboarded:true,introSeen:true});aiRecs=null;if(first)track("onboarded");
+    Object.assign(S.prof,{goals:d.goals,topics:d.topics,topicsCustom:d.custom,goal:d.goal,read:d.read,reminder:d.reminder,onboarded:true,introSeen:true});aiRecs=null;if(first){let src="";try{src=localStorage.getItem("ideely-src")||""}catch{}track("onboarded",src?"src:"+src:null)}
     profChanged(true);OB.hidden=true;tab="home";render();main.scrollTop=0;scheduleReminders();
     if(first&&openPending()){}else if(first&&GATED&&!isPremium())openPaywall("onboarding");else if(first&&testNotice()){}else toast(obEdit?T("Profiel opgeslagen","Profile saved","Profil gespeichert"):T("Veel leesplezier","Happy reading","Viel Spaß beim Lesen"))};
 }
@@ -1215,7 +1215,10 @@ function initNative(){
 let toastT;function toast(m){const el=document.getElementById("toast");el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2600)}
 
 /* Link vanaf een boekpagina op ideely.nl: /app/?boek=<id>. Nog geen profiel? Dan na de start openen. */
-let PENDING_BOOK=null;try{const q=new URLSearchParams(location.search).get("boek");if(q&&ALL.some(b=>b.id===q))PENDING_BOOK=q;if(q)history.replaceState(null,"",location.pathname)}catch(e){}
+let PENDING_BOOK=null;try{const P=new URLSearchParams(location.search),q=P.get("boek");if(q&&ALL.some(b=>b.id===q))PENDING_BOOK=q;
+  /* Herkomst (eerste bron) bewaren, bijv. ?src=linkedin vanaf een boekpagina; gaat mee met het "onboarded"-event */
+  const src=(P.get("src")||P.get("utm_source")||"").replace(/[^a-z0-9_-]/gi,"").slice(0,30).toLowerCase();if(src&&!localStorage.getItem("ideely-src"))localStorage.setItem("ideely-src",src);
+  if(q||src)history.replaceState(null,"",location.pathname)}catch(e){}
 function openPending(){if(!PENDING_BOOK)return false;const id=PENDING_BOOK;PENDING_BOOK=null;setTimeout(()=>openReader(id),300);return true}
 render();initStore();initNative();trackOpen();if(S.prof.onboarded){if(!openPending())setTimeout(testNotice,600)}
 if(!NATIVE&&"serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
