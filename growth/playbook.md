@@ -6,7 +6,7 @@ Repo: github.com/Rhonean/Ideely (branch main). Website: https://ideely.nl (GitHu
 ## Doel
 Meer mensen die Ideely leren kennen en gaan lezen, in Nederland en België.
 Kanalen (via Buffer): LinkedIn-pagina Ideely, Instagram, Threads. Plus TikTok @ideely (handmatig, via ideely.nl/tiktok/).
-Tot en met **2026-12-21** worden posts als **concept** klaargezet; Sjoerd keurt ze in Buffer goed. Daarna alleen automatisch inplannen als Sjoerd dat expliciet heeft bevestigd (zie "Besluiten" onderaan).
+Sinds **2026-12-08** worden posts **direct ingepland** op hun tijdslot (geen goedkeuring meer nodig; zie "Besluiten").
 
 ## Dagelijkse taak
 1. Lees `growth/posted.json` (welke boeken/ideeën al gebruikt zijn) en `growth/learnings.md` (wat werkt).
@@ -16,7 +16,7 @@ Tot en met **2026-12-21** worden posts als **concept** klaargezet; Sjoerd keurt 
    - **LinkedIn**: haak in de eerste zin, 80–150 woorden, het idee + één toepassing, eindig met link `https://ideely.nl/boek/<slug>/?utm_source=linkedin&utm_campaign=dagidee`. 3 hashtags max.
    - **Instagram**: afbeelding + korte caption (40–80 woorden), "Link in bio", 5–8 hashtags.
    - **Threads/Bluesky**: max. 280 tekens + link met `utm_source=threads` of `utm_source=bluesky`.
-5. Zet de posts via Buffer klaar voor de volgende dag (LinkedIn 07:45, Instagram 12:15, Threads/Bluesky 19:30, Europe/Amsterdam) — als **concept/idee** zolang de goedkeuringsperiode loopt.
+5. Zet de posts via Buffer klaar voor de volgende dag (LinkedIn 07:45, Instagram 12:15, Threads/Bluesky 19:30, Europe/Amsterdam) — direct **ingepland** (geen concept).
 6. **TikTok-pakket** (account @ideely, wordt met de hand geplaatst door Sjoerds zoon; niet via Buffer): maak met hetzelfde boek `python3 scripts/tiktok_pack.py --book-id <id> --date <datum van morgen> --hook "<haakje, bijv. '3 lessen uit … die …'>" --caption "<tekst met 4–6 hashtags waaronder #booktok #boekentips>" --ideas <drie idee-indexen>`. Dit zet 5 dia's en de tekst op https://ideely.nl/tiktok/ (niet geïndexeerd). Commit en push mee met de afbeelding vóór de deploy.
 7. Voeg het gebruikte idee toe aan `growth/posted.json` (datum, boek-id, idee-index, kanalen, Buffer-post-id's) en push.
 Nooit: reageren op anderen, volgen, DM's sturen, advertenties, of iets plaatsen buiten deze drie kanalen.
@@ -31,10 +31,11 @@ Nooit: reageren op anderen, volgen, DM's sturen, advertenties, of iets plaatsen 
 ## Buffer
 - Organisatie: "My organization" (id 6b17070df2d27fa521ad8b4f), tijdzone Europe/Amsterdam. Gratis plan: 3 kanalen, max. 10 ingeplande posts tegelijk.
 - Kanalen: Instagram `idee.ly`, LinkedIn-pagina Ideely (linkedin.com/company/ideeely), Threads `idee.ly`. Kanaal-id's altijd ophalen met list_channels; nooit raden.
-- Goedkeuringsperiode: maak posts met `saveToDraft: true` (concept), `schedulingType: automatic`, `mode: customScheduled` met `dueAt` op het tijdslot. Sjoerd keurt ze goed in Buffer.
+- Inplannen: maak posts met `schedulingType: automatic`, `mode: customScheduled` en `dueAt` op het tijdslot, zonder `saveToDraft`. Nooit `shareNow`.
 - Zijn er (nog) geen kanalen gekoppeld, maak dan alleen de teksten en afbeelding en meld dat.
 
 ## Besluiten
 - 2026-12-07: kanalen LinkedIn-pagina Ideely, Instagram (idee.ly), Threads (idee.ly); eerste 2 weken goedkeuren (concepten t/m 2026-12-21).
 - 2026-12-07: TikTok @ideely toegevoegd; dagelijks een pakket op ideely.nl/tiktok/, handmatig geplaatst (account op naam van Sjoerd, zoon maakt/plaatst met toezicht van Sjoerd).
 - 2026-12-07: dagelijkse taak om 06:52, weekrapport maandag 07:41 (Europe/Amsterdam), door Sjoerd bevestigd.
+- 2026-12-08: Sjoerd: goedkeuren hoeft niet meer; posts direct automatisch inplannen volgens schema (vervangt de conceptperiode t/m 2026-12-21).
