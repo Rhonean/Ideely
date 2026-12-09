@@ -1,0 +1,2 @@
+145:> Task :capacitor-local-notifications:checkKotlinGradlePluginConfigurationErrors SKIPPED
+152:> Task :revenuecat-purchases-capacitor:checkKotlinGradlePluginConfigurationErrors SKIPPED
