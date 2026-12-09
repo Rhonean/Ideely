@@ -311,7 +311,7 @@ async function routeBatch(req) {
 }
 
 // ---------- anonieme meting ----------
-const EVENTS = new Set(["open", "onboarded", "book_open", "book_done", "deep", "save", "paywall", "buy", "restore"]);
+const EVENTS = new Set(["open", "onboarded", "book_open", "book_done", "deep", "save", "paywall", "buy", "restore", "share", "rate", "feedback"]);
 const evHits = new Map();
 async function routeEv(req) {
   if (req.method !== "POST") return json(req, 405, { error: "method_not_allowed" });

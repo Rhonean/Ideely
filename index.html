@@ -163,6 +163,8 @@ textarea{min-height:130px;resize:vertical}
 .slide .acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;padding-top:16px}
 .slide .acts button{border:1px solid rgba(255,255,255,.4);background:none;color:var(--card-ink);border-radius:99px;padding:9px 14px;font-size:.88rem;display:flex;align-items:center;gap:6px}
 .slide .acts button[aria-pressed="true"]{background:var(--card-ink);color:var(--tc);border-color:var(--card-ink)}
+.rtip{position:absolute;left:14px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:3;background:var(--card-ink);color:var(--tc);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;font-size:.92rem;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.rtip button{flex:none;border:0;border-radius:99px;padding:8px 14px;background:var(--tc);color:var(--card-ink);font-weight:700;font-size:.86rem}
 .slide .hint{opacity:.75;font-size:.84rem;margin-top:auto;padding-top:16px}
 .slide .apply{background:rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;margin-top:4px;margin-bottom:4px}
 .slide .apply b{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;opacity:.8;margin-bottom:4px}
@@ -533,6 +535,9 @@ function renderMenu(){
   MENU.innerHTML=`<div class="menu-in" role="dialog" aria-label="Menu">
     <button class="mrow" id="m-prof">${IC.user}<span>${T("Profiel aanpassen","Edit profile","Profil bearbeiten")}</span></button>
     <button class="mrow" id="m-intro">${IC.spark}<span>${T("Wat is Ideely?","What is Ideely?","Was ist Ideely?")}</span></button>
+    <button class="mrow" id="m-share">${I_SHARE.replace(/15/g,"20")}<span>${T("Deel Ideely met iemand","Share Ideely with someone","Ideely mit jemandem teilen")}</span></button>
+    ${NATIVE?`<button class="mrow" id="m-rate"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/></svg><span>${T("Beoordeel Ideely","Rate Ideely","Ideely bewerten")}</span></button>`:""}
+    <button class="mrow" id="m-fb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg><span>${T("Feedback of een vraag sturen","Send feedback or a question","Feedback oder Frage senden")}</span></button>
     <div class="setrow"><b>${T("Taal","Language","Sprache")}</b>${seg("lang",LANG,[["nl","Nederlands"],["en","English"],["de","Deutsch"]])}</div>
     <div class="setrow"><b>${T("Weergave","Appearance","Darstellung")}</b>${seg("theme",S.prof.theme||"light",[["light",T("Licht","Light","Hell")],["dark",T("Donker","Dark","Dunkel")],["system",T("Als telefoon","Like phone","Wie Handy")]])}</div>
     <div class="setrow"><b>${T("Back-up","Backup","Backup")}</b><small>${T("Je voortgang staat op dit toestel. Met een back-up zet je hem over naar een ander toestel.","Your progress is stored on this device. A backup lets you move it to another device.","Dein Fortschritt ist auf diesem Gerät gespeichert. Mit einem Backup überträgst du ihn auf ein anderes Gerät.")}</small>
@@ -542,6 +547,9 @@ function renderMenu(){
   MENU.onclick=e=>{if(e.target===MENU)closeMenu()};
   document.getElementById("m-prof").onclick=()=>{closeMenu();openOnboarding(true)};
   document.getElementById("m-intro").onclick=()=>{closeMenu();openIntro()};
+  document.getElementById("m-share").onclick=()=>{closeMenu();shareApp()};
+  const mr=document.getElementById("m-rate");if(mr)mr.onclick=()=>{closeMenu();track("rate","menu");S.prof.reviewAsked=1;profChanged();openExternal(PLAY_STORE)};
+  document.getElementById("m-fb").onclick=()=>{closeMenu();track("feedback","menu");openExternal("mailto:info@ideely.nl?subject="+encodeURIComponent("Feedback Ideely "+APP_VER))};
   MENU.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
   MENU.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>{S.prof.theme=b.dataset.theme;document.documentElement.dataset.theme=S.prof.theme;profChanged();renderMenu()});
   document.getElementById("bk-save").onclick=()=>{saveBackup();closeMenu()};
@@ -856,7 +864,9 @@ function ideaSlide(b,i){const it=b.ideas[i],sid=b.id+"_"+i,on=S.saved.some(s=>s.
     ${it.apply?`<div class="apply"><b>${KNOWLEDGE.includes(b.topic)?T("Om over na te denken","Something to think about","Zum Nachdenken"):T("Zo pas je het toe","How to apply it","So wendest du es an")}</b><span>${esc(it.apply)}</span></div>`:""}
     <div class="deep" id="deep-${i}" hidden></div>
     <div class="acts"><button data-save="${i}" aria-pressed="${on}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span>${on?L_SAVED:L_SAVE}</span></button>
-      <button data-deep="${i}" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>${S.deep[SK(b.id)+"_"+i]?L_SHOWDEEP:T("Lees dieper","Read deeper","Tiefer lesen")}</span></button></div></section>`}
+      <button data-deep="${i}" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>${S.deep[SK(b.id)+"_"+i]?L_SHOWDEEP:T("Lees dieper","Read deeper","Tiefer lesen")}</span></button>${b.kind?"":`<button data-share="${i}">${I_SHARE}<span>${L_SHARE}</span></button>`}</div></section>`}
+const L_SHARE=T("Deel","Share","Teilen");
+const I_SHARE='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
 const L_SAVE=T("Bewaar","Save","Speichern"),L_SAVED=T("Bewaard","Saved","Gespeichert"),L_SHOWDEEP=T("Toon verdieping","Show deep dive","Vertiefung zeigen"),L_DEEP=T("Verdieping","Deep dive","Vertiefung");
 const L_WAIT=T("Even wachten tot de samenvatting klaar is","Wait until the summary is ready","Warte, bis die Zusammenfassung fertig ist");
 const ideaKicker=(b,i)=>b.live?T(`Idee ${i+1}`,`Idea ${i+1}`,`Idee ${i+1}`):T(`Idee ${i+1} van ${b.ideas.length}`,`Idea ${i+1} of ${b.ideas.length}`,`Idee ${i+1} von ${b.ideas.length}`);
@@ -900,7 +910,7 @@ function openReader(id,startAt){
   requestAnimationFrame(()=>goSlide(startAt!=null?startAt:Math.min(prog(b),b.ideas.length)));
   let t;rSlides.onscroll=()=>{clearTimeout(t);t=setTimeout(onPos,120)};setTimeout(onPos,250);
   document.getElementById("rclose").onclick=closeReader;
-  bindReader();
+  bindReader();readerTip(b);
   document.onkeydown=e=>{if(R.hidden)return;const i=curSlide();if(e.key==="ArrowRight")goSlide(i+1);if(e.key==="ArrowLeft")goSlide(i-1);if(e.key==="Escape")closeReader()};
 }
 const curSlide=()=>rSlides?Math.round(rSlides.scrollLeft/rSlides.clientWidth):0;
@@ -911,7 +921,7 @@ function onPos(){if(!rBook||!rSlides)return;const b=rBook,n=b.ideas.length,i=cur
   if(i===lastPos)return;lastPos=i;
   if(b.live)return;
   const seen=Math.min(i,n),had=S.prof.progress[b.id]||0;
-  if(seen>had){for(let k=had;k<seen;k++)countRead();S.prof.progress={...S.prof.progress,[b.id]:seen};profChanged();if(seen>=n&&had<n)track("book_done",b.kind?"eigen":b.id)}}
+  if(seen>had){for(let k=had;k<seen;k++)countRead();S.prof.progress={...S.prof.progress,[b.id]:seen};profChanged();if(seen>=n&&had<n){track("book_done",b.kind?"eigen":b.id);bookFinished()}}}
 function bindReader(){
   const b=rBook;
   const dn=document.getElementById("rdone");if(dn)dn.onclick=closeReader;
@@ -919,6 +929,7 @@ function bindReader(){
   const del=document.getElementById("rdel");
   if(del)del.onclick=()=>{if(del.dataset.armed){delBook(b.id).then(()=>{closeReader();toast(T("Verwijderd","Removed","Entfernt"))}).catch(()=>toast(T("Verwijderen lukte niet","Couldn't remove","Entfernen fehlgeschlagen")))}else{del.dataset.armed=1;del.textContent=T("Tik nogmaals om te verwijderen","Tap again to remove","Zum Entfernen erneut tippen")}};
   R.querySelectorAll("[data-next]").forEach(x=>x.onclick=()=>{const id=x.dataset.next;closeReader();openReader(id)});
+  R.querySelectorAll("[data-share]").forEach(btn=>{if(btn.dataset.bound)return;btn.dataset.bound=1;btn.onclick=()=>{if(b.live){toast(L_WAIT);return}shareIdea(b,+btn.dataset.share)}});
   R.querySelectorAll("[data-save]").forEach(btn=>{if(btn.dataset.bound)return;btn.dataset.bound=1;btn.onclick=async()=>{const i=+btn.dataset.save,sid=b.id+"_"+i,on=btn.getAttribute("aria-pressed")==="true",lab=btn.querySelector("span");if(!on)track("save",b.kind?"eigen":b.id);
     if(b.live){toast(L_WAIT);return}
     btn.setAttribute("aria-pressed",String(!on));lab.textContent=on?L_SAVE:L_SAVED;
@@ -1031,7 +1042,7 @@ let liveCur=null;
 function liveDone(){R.querySelectorAll(".slide[data-i] .kicker").forEach(k=>{const i=+k.parentElement.dataset.i;k.textContent=ideaKicker(rBook,i)});
   document.getElementById("rcover").innerHTML=coverInner(rBook);document.getElementById("rend").innerHTML=endInner(rBook);
   const saved=S.books.find(x=>x.id===rBook.id);if(saved)rBook=saved;bindReader();lastPos=-1;onPos()}
-function closeReader(){R.hidden=true;R.innerHTML="";rBook=null;rSlides=null;lastPos=-1;profChanged(true);render()}
+function closeReader(){R.hidden=true;R.innerHTML="";rBook=null;rSlides=null;lastPos=-1;profChanged(true);render();if(REVIEW_DUE){REVIEW_DUE=false;setTimeout(askReview,700)}}
 
 function saveBackup(){
   const data=JSON.stringify({app:"ideely",v:1,at:new Date().toISOString(),books:S.books,saved:S.saved,deep:S.deep,prof:S.prof});
@@ -1196,6 +1207,7 @@ async function scheduleReminders(){
     if(list.length)await L.schedule({notifications:list});
   }catch(e){}
 }
+let backAt=0;
 function initNative(){
   if(!NATIVE)return;
   rcInit();scheduleReminders();updateWidget();
@@ -1207,7 +1219,8 @@ function initNative(){
     if(!OB.hidden&&S.prof.onboarded){OB.hidden=true;return}
     if(!OB.hidden&&obIntro>0){obIntro--;renderOb();return}
     if(tab!=="home"){tab="home";render();return}
-    A.exitApp?.();
+    if(Date.now()-backAt<2200){A.exitApp?.();return}
+    backAt=Date.now();toast(T("Druk nogmaals op terug om af te sluiten","Press back again to exit","Zum Beenden erneut zurück drücken"));
   });
   A?.addListener("appStateChange",st=>{if(st.isActive){render();updateWidget();trackOpen()}else{updateWidget();scheduleReminders()}});
   /* Tik op een melding: open het boek waar de melding over gaat */
@@ -1215,6 +1228,40 @@ function initNative(){
     const id=e?.notification?.extra?.open;if(id&&findBook(id)&&S.prof.onboarded)setTimeout(()=>{if(R.hidden)openReader(id)},350)});
 }
 
+/* ---------- delen, beoordelen, feedback ---------- */
+const PLAY_STORE="market://details?id=nl.procontrolworks.ideely";
+const slugify=t=>String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70).replace(/-$/,"");
+/* Handgeschreven boeken hebben een eigen pagina op ideely.nl (zelfde slug als scripts/build-book-pages.mjs) */
+function bookUrl(b){return b.catalog?`${SITE}/boek/${slugify(b.title+" "+String(b.author||"").split(/[,&]| en /)[0])}/?utm_source=deel`:`${SITE}/app/?boek=${encodeURIComponent(b.id)}&utm_source=deel`}
+function openExternal(url){try{if(NATIVE)location.href=url;else window.open(url,"_blank","noopener")}catch(e){}}
+async function shareOut(title,text,url){
+  const sh=PLUG("Share");
+  try{
+    if(sh){await sh.share({title,text,url,dialogTitle:T("Delen via","Share via","Teilen über")});return}
+    if(navigator.share){await navigator.share({title,text,url});return}
+  }catch(e){if(e&&/cancel|abort/i.test(String(e.message||e.name||e)))return}
+  try{await navigator.clipboard.writeText(text+"\n"+url);toast(T("Link gekopieerd","Link copied","Link kopiert"))}catch(e){toast(url)}
+}
+function shareIdea(b,i){const it=b.ideas[i];if(!it)return;track("share",b.id);
+  const bt=b.titleNl||b.title,body=String(it.body).replace(/\s+/g," "),cut=body.length>220?body.slice(0,body.lastIndexOf(" ",220))+"…":body;
+  shareOut(it.title,`${it.title}\n\n${cut}\n\n${T("Uit","From","Aus")} '${bt}'${b.author?" "+T("van","by","von")+" "+b.author:""}. ${T("Lees de kernideeën op Ideely:","Read the key ideas on Ideely:","Lies die Kernideen auf Ideely:")}`,bookUrl(b))}
+function shareApp(){track("share","app");
+  shareOut("Ideely",T("Ik lees elke dag in een paar minuten de kernideeën uit een non-fictieboek, met Ideely. Probeer het ook:","I read the key ideas from a non-fiction book in a few minutes a day with Ideely. Give it a try:","Ich lese jeden Tag in wenigen Minuten die Kernideen aus einem Sachbuch, mit Ideely. Probier es aus:"),`${SITE}/?utm_source=deel_app`)}
+/* Na het 3e uitgelezen boek één keer de Google Play-beoordeling in de app tonen */
+let REVIEW_DUE=false;
+function bookFinished(){
+  if(S.prof.doneCount==null)S.prof.doneCount=Object.values(S.prof.progress||{}).filter(v=>v>=7).length;else S.prof.doneCount++;
+  profChanged();if(NATIVE&&!S.prof.reviewAsked&&S.prof.doneCount>=3)REVIEW_DUE=true}
+async function askReview(){const r=PLUG("InAppReview");if(!r||S.prof.reviewAsked)return;S.prof.reviewAsked=1;profChanged();track("rate","prompt");try{await r.requestReview()}catch(e){}}
+/* Eenmalige tip bij het allereerste boek */
+function readerTip(b){
+  if(S.prof.tipSeen||b.live||!b.ideas.length)return;
+  if(Object.keys(S.prof.progress||{}).length){S.prof.tipSeen=1;profChanged();return}
+  const d=document.createElement("div");d.className="rtip";d.setAttribute("role","note");
+  d.innerHTML=`<span>${T("Swipe naar links voor het volgende idee. Tik op <b>Bewaar</b> om een idee te bewaren of op <b>Deel</b> om het te sturen.","Swipe left for the next idea. Tap <b>Save</b> to keep an idea or <b>Share</b> to send it.","Wische nach links für die nächste Idee. Tippe auf <b>Speichern</b>, um eine Idee zu behalten, oder auf <b>Teilen</b>, um sie zu senden.")}</span><button>${T("Begrepen","Got it","Verstanden")}</button>`;
+  const off=()=>{d.remove();S.prof.tipSeen=1;profChanged()};
+  d.querySelector("button").onclick=off;R.appendChild(d);
+  rSlides&&rSlides.addEventListener("scroll",function f(){if(curSlide()>=1){rSlides.removeEventListener("scroll",f);setTimeout(()=>{if(d.isConnected)off()},4000)}})}
 let toastT;function toast(m){const el=document.getElementById("toast");el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2600)}
 
 /* Link vanaf een boekpagina op ideely.nl: /app/?boek=<id>. Nog geen profiel? Dan na de start openen. */
