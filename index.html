@@ -376,7 +376,14 @@ async function flushProf(){if(!profDirty)return;if(LOCAL){profDirty=false;return
 
 function findBook(id){return ALL.find(b=>b.id===id)||S.books.find(b=>b.id===id)||(gen&&gen.book.id===id?gen.book:null)}
 const prog=b=>Math.min(S.prof.progress[b.id]||0,b.ideas.length);
-const finished=b=>!b.live&&b.ideas.length>0&&prog(b)>=b.ideas.length;
+/* Uitgelezen blijft uitgelezen, ook als een samenvatting later wordt herschreven of nog niet geladen is */
+const isDone=id=>(S.prof.done||[]).includes(id);
+const finished=b=>isDone(b.id)||(!b.live&&b.ideas.length>0&&prog(b)>=b.ideas.length);
+function markDone(id){if(!id)return;if(!Array.isArray(S.prof.done))S.prof.done=[];if(!S.prof.done.includes(id))S.prof.done.push(id)}
+function migrateDone(){if(Array.isArray(S.prof.done))return;S.prof.done=[];
+  for(const [id,n] of Object.entries(S.prof.progress||{})){const b=findBook(id);if(!b||!n)continue;
+    const len=b.ideas&&b.ideas.length;if(b.catalog||b.kind?(len&&n>=len):(n>=7||(len&&n>=len)))S.prof.done.push(id)}
+  profChanged()}
 
 /* ---------- aanbevelingen ---------- */
 /* Profiel (doelen en onderwerpen) plus wat je echt leest: begonnen boeken tellen mee, uitgelezen boeken dubbel */
@@ -442,14 +449,14 @@ function bookCard(b,opt={}){const n=b.ideas.length||8,p=prog(b);
     ${opt.why&&whyFor(b)?`<span class="why">${esc(whyFor(b))}</span>`:""}
     ${b.kind==="tekst"?`<span class="tag">${T("artikel","article","Artikel")}</span>`:""}
     <span class="meter"><i style="width:${n?p/n*100:0}%"></i></span>
-    <span class="count">${p>=n?T("Gelezen","Read","Gelesen"):p?p+" / "+nIdeas(n):nIdeas(n)+" · ± "+Math.max(2,Math.round(n*0.8))+" min"}</span></button>`}
+    <span class="count">${p>=n||isDone(b.id)?T("Gelezen","Read","Gelesen"):p?p+" / "+nIdeas(n):nIdeas(n)+" · ± "+Math.max(2,Math.round(n*0.8))+" min"}</span></button>`}
 
 let sub=null;
 /* Overzicht van wat je gelezen hebt: uitgelezen, bezig, en eerder gelezen (uit je profiel) */
 function renderRead(){
   const all=[...ALL,...S.books],t=S.prof.touched||{},byT=(a,b)=>(t[b.id]||0)-(t[a.id]||0);
   const done=all.filter(finished).sort(byT);
-  const busy=all.filter(b=>{const p=prog(b);return p>0&&!finished(b)}).sort(byT);
+  const busy=all.filter(b=>(S.prof.progress[b.id]||0)>0&&!finished(b)).sort(byT);
   const before=(S.prof.read||[]).map(findBook).filter(b=>b&&!finished(b));
   const ideas=Object.values(S.prof.progress||{}).reduce((a,n)=>a+(n||0),0);
   const shelf=(h,list)=>list.length?`<h2>${h} <span class="cnt">${list.length}</span></h2><div class="shelf">${list.map(b=>bookCard(b)).join("")}</div>`:"";
@@ -921,7 +928,7 @@ function onPos(){if(!rBook||!rSlides)return;const b=rBook,n=b.ideas.length,i=cur
   if(i===lastPos)return;lastPos=i;
   if(b.live)return;
   const seen=Math.min(i,n),had=S.prof.progress[b.id]||0;
-  if(seen>had){for(let k=had;k<seen;k++)countRead();S.prof.progress={...S.prof.progress,[b.id]:seen};profChanged();if(seen>=n&&had<n){track("book_done",b.kind?"eigen":b.id);bookFinished()}}}
+  if(seen>had){for(let k=had;k<seen;k++)countRead();S.prof.progress={...S.prof.progress,[b.id]:seen};profChanged();if(seen>=n&&had<n){const first=!isDone(b.id);markDone(b.id);if(first){track("book_done",b.kind?"eigen":b.id);bookFinished()}}}}
 function bindReader(){
   const b=rBook;
   const dn=document.getElementById("rdone");if(dn)dn.onclick=closeReader;
@@ -1270,7 +1277,7 @@ let PENDING_BOOK=null;try{const P=new URLSearchParams(location.search),q=P.get("
   const src=(P.get("src")||P.get("utm_source")||"").replace(/[^a-z0-9_-]/gi,"").slice(0,30).toLowerCase();if(src&&!localStorage.getItem("ideely-src"))localStorage.setItem("ideely-src",src);
   if(q||src)history.replaceState(null,"",location.pathname)}catch(e){}
 function openPending(){if(!PENDING_BOOK)return false;const id=PENDING_BOOK;PENDING_BOOK=null;setTimeout(()=>openReader(id),300);return true}
-render();initStore();initNative();trackOpen();if(S.prof.onboarded){if(!openPending())setTimeout(testNotice,600)}
+migrateDone();render();initStore();initNative();trackOpen();if(S.prof.onboarded){if(!openPending())setTimeout(testNotice,600)}
 if(!NATIVE&&"serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>
