@@ -544,6 +544,7 @@ function renderMenu(){
     <button class="mrow" id="m-intro">${IC.spark}<span>${T("Wat is Ideely?","What is Ideely?","Was ist Ideely?")}</span></button>
     <button class="mrow" id="m-share">${I_SHARE.replace(/15/g,"20")}<span>${T("Deel Ideely met iemand","Share Ideely with someone","Ideely mit jemandem teilen")}</span></button>
     ${NATIVE?`<button class="mrow" id="m-rate"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/></svg><span>${T("Beoordeel Ideely","Rate Ideely","Ideely bewerten")}</span></button>`:""}
+    ${NATIVE&&PREMIUM?`<button class="mrow" id="m-sub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>${T("Abonnement beheren of opzeggen","Manage or cancel subscription","Abo verwalten oder kündigen")}</span></button>`:""}
     <button class="mrow" id="m-fb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg><span>${T("Feedback of een vraag sturen","Send feedback or a question","Feedback oder Frage senden")}</span></button>
     <div class="setrow"><b>${T("Taal","Language","Sprache")}</b>${seg("lang",LANG,[["nl","Nederlands"],["en","English"],["de","Deutsch"]])}</div>
     <div class="setrow"><b>${T("Weergave","Appearance","Darstellung")}</b>${seg("theme",S.prof.theme||"light",[["light",T("Licht","Light","Hell")],["dark",T("Donker","Dark","Dunkel")],["system",T("Als telefoon","Like phone","Wie Handy")]])}</div>
@@ -555,6 +556,7 @@ function renderMenu(){
   document.getElementById("m-prof").onclick=()=>{closeMenu();openOnboarding(true)};
   document.getElementById("m-intro").onclick=()=>{closeMenu();openIntro()};
   document.getElementById("m-share").onclick=()=>{closeMenu();shareApp()};
+  const ms=document.getElementById("m-sub");if(ms)ms.onclick=()=>{closeMenu();openExternal("https://play.google.com/store/account/subscriptions?package=nl.procontrolworks.ideely")};
   const mr=document.getElementById("m-rate");if(mr)mr.onclick=()=>{closeMenu();track("rate","menu");S.prof.reviewAsked=1;profChanged();openExternal(PLAY_STORE)};
   document.getElementById("m-fb").onclick=()=>{closeMenu();track("feedback","menu");openExternal("mailto:info@ideely.nl?subject="+encodeURIComponent("Feedback Ideely "+APP_VER))};
   MENU.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));

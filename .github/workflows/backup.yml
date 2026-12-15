@@ -1,0 +1,32 @@
+name: Wekelijkse back-up (versleuteld)
+# Haalt elke zondag een versleutelde kopie van alle samenvattingen en verdiepingen op.
+# Openen kan alleen met de privésleutel 'Ideely backup' (die heeft Sjoerd, niet deze repo).
+on:
+  schedule:
+    - cron: "23 3 * * 0"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Back-up ophalen
+        run: |
+          curl -sf -X POST "https://uqyeqahgclcprmnuzveq.supabase.co/rest/v1/rpc/backup_export" \
+            -H "apikey: sb_publishable_uTlhhg0LBvjBoxWroskYRw_y9a9zSl5" \
+            -H "content-type: application/json" -d '{}' | jq -r . > backup.asc
+          head -1 backup.asc | grep -q "BEGIN PGP MESSAGE"
+          ls -la backup.asc
+      - name: Opslaan op branch backups (laatste 8 bewaard)
+        run: |
+          git config --global user.name "ideely-backup"
+          git config --global user.email "info@ideely.nl"
+          d=$(date -u +%Y-%m-%d)
+          git clone -q --branch backups --single-branch "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" b 2>/dev/null || {
+            mkdir b && cd b && git init -q -b backups && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" && cd ..; }
+          cd b
+          cp ../backup.asc "ideely-backup-$d.asc"
+          ls ideely-backup-*.asc | sort | head -n -8 | xargs -r git rm -q
+          printf "Versleutelde back-ups van Ideely (samenvattingen en verdiepingen).\nOpenen: gpg --decrypt ideely-backup-DATUM.asc > backup.json (met de privésleutel 'Ideely backup').\n" > README.md
+          git add -A && git commit -q -m "Back-up $d" && git push -q origin backups
