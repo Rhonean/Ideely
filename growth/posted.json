@@ -190,5 +190,29 @@
   },
   "proef_w51": "instagram als reel (5 dia's, 15 s); threads als thread van 2 zonder link in bericht 1",
   "status": "ingepland voor 2026-12-16: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
+ },
+ {
+  "datum": "2026-12-17",
+  "boek": "c-made-to-stick",
+  "idee": 0,
+  "titel": "De vloek van kennis",
+  "slug": "made-to-stick-chip-heath",
+  "afbeelding": "https://ideely.nl/deel/2026-12-17.png",
+  "reel": "https://ideely.nl/deel/2026-12-17-reel.mp4",
+  "buffer": {
+   "linkedin": "6b2227ac3bd148c2c9b0279e",
+   "instagram": "6b2227ac7015302f331f879b",
+   "threads": "6b2227ad15fab30c3c5be5c8"
+  },
+  "tiktok": {
+   "pakket": "https://ideely.nl/tiktok/",
+   "ideeen": [
+    0,
+    1,
+    3
+   ]
+  },
+  "proef_w51": "instagram als reel (5 dia's, 15 s); threads als thread van 2 zonder link in bericht 1",
+  "status": "ingepland voor 2026-12-17: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
  }
 ]
