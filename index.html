@@ -860,9 +860,18 @@ async function runGen(prompt,label,extra){
   if(gen===g)gen=null;render();
 }
 function closeIfLive(g){if(!R.hidden&&rBook===g.book)closeReader()}
+/* Eerlijk gebruik: eigen boeken en artikelen kosten per keer AI-tegoed, dus maximaal OWN_LIMIT per kalendermaand */
+const OWN_LIMIT=20;
+function ownUsed(){const mk=new Date().toISOString().slice(0,7),o=S.prof.own||{};return o.m===mk?o.n||0:0}
+function ownAllowed(){if(ownUsed()<OWN_LIMIT)return true;
+  toast(T(`Je hebt deze maand al ${OWN_LIMIT} eigen boeken en artikelen toegevoegd. Volgende maand kan het weer.`,`You have added ${OWN_LIMIT} books and articles of your own this month. You can add more next month.`,`Du hast diesen Monat bereits ${OWN_LIMIT} eigene Bücher und Artikel hinzugefügt. Nächsten Monat geht es wieder.`));return false}
+function ownCount(){const mk=new Date().toISOString().slice(0,7);S.prof.own={m:mk,n:ownUsed()+1};profChanged();
+  const left=OWN_LIMIT-S.prof.own.n;if(left>0&&left<=3)setTimeout(()=>toast(T(`Nog ${left} eigen toevoeging${left===1?"":"en"} deze maand`,`${left} more of your own this month`,`Noch ${left} eigene diesen Monat`)),2500)}
 function makeBook(q,topicHint){if(!isPremium()){openPaywall("own");return}if(gen&&!gen.done){toast(T("Er wordt al een samenvatting gemaakt","A summary is already being made","Es wird bereits eine Zusammenfassung erstellt"));return}
+  if(!ownAllowed())return;ownCount();
   tab="ontdek";render();runGen(bookPrompt(q,topicHint),T(`Kernideeën van “${q}” ophalen…`,`Fetching key ideas from “${q}”…`,`Kernideen aus „${q}“ werden geholt…`),{kind:"boek",guess:q,topicHint,auto:true})}
 function makeText(text,src){if(!isPremium()){openPaywall("own");return}if(gen&&!gen.done){toast(T("Er wordt al een samenvatting gemaakt","A summary is already being made","Es wird bereits eine Zusammenfassung erstellt"));return}
+  if(!ownAllowed())return;ownCount();
   runGen(textPrompt(text),T("Tekst omzetten naar ideeën…","Turning the text into ideas…","Text wird in Ideen umgewandelt…"),{kind:"tekst",source:src.trim(),auto:true})}
 
 /* ---------- lezer ---------- */
