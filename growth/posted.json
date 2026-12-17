@@ -214,5 +214,29 @@
   },
   "proef_w51": "instagram als reel (5 dia's, 15 s); threads als thread van 2 zonder link in bericht 1",
   "status": "ingepland voor 2026-12-17: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
+ },
+ {
+  "datum": "2026-12-18",
+  "boek": "c-four-thousand-weeks",
+  "idee": 1,
+  "titel": "De efficiëntievalkuil",
+  "slug": "four-thousand-weeks-oliver-burkeman",
+  "afbeelding": "https://ideely.nl/deel/2026-12-18.png",
+  "reel": "https://ideely.nl/deel/2026-12-18-reel.mp4",
+  "buffer": {
+   "linkedin": "6b237931df101201b0d7a260",
+   "instagram": "6b2379317f34d5a51fdb99ba",
+   "threads": "6b237931df101201b0d7a262"
+  },
+  "tiktok": {
+   "pakket": "https://ideely.nl/tiktok/",
+   "ideeen": [
+    0,
+    1,
+    2
+   ]
+  },
+  "proef_w51": "instagram als reel (5 dia's, 15 s); threads als thread van 2 zonder link in bericht 1",
+  "status": "ingepland voor 2026-12-18: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
  }
 ]
