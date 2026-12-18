@@ -238,5 +238,29 @@
   },
   "proef_w51": "instagram als reel (5 dia's, 15 s); threads als thread van 2 zonder link in bericht 1",
   "status": "ingepland voor 2026-12-18: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
+ },
+ {
+  "datum": "2026-12-19",
+  "boek": "c-rest",
+  "idee": 4,
+  "titel": "Stoppen op het goede moment",
+  "slug": "rest-alex-soojung-kim-pang",
+  "afbeelding": "https://ideely.nl/deel/2026-12-19.png",
+  "reel": "https://ideely.nl/deel/2026-12-19-reel.mp4",
+  "buffer": {
+   "linkedin": "6b24caa1081fd37b14a5744b",
+   "instagram": "6b24caa24242b7afb62d63ee",
+   "threads": "6b24caa293eccca857b59c79"
+  },
+  "tiktok": {
+   "pakket": "https://ideely.nl/tiktok/",
+   "ideeen": [
+    0,
+    3,
+    4
+   ]
+  },
+  "proef_w51": "instagram als reel (5 dia's, 15 s); threads als thread van 2 zonder link in bericht 1",
+  "status": "ingepland voor 2026-12-19: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
  }
 ]
