@@ -262,5 +262,29 @@
   },
   "proef_w51": "instagram als reel (5 dia's, 15 s); threads als thread van 2 zonder link in bericht 1",
   "status": "ingepland voor 2026-12-19: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
+ },
+ {
+  "datum": "2026-12-20",
+  "boek": "c-tiny-habits",
+  "idee": 3,
+  "titel": "Een vast ankermoment",
+  "slug": "tiny-habits-bj-fogg",
+  "afbeelding": "https://ideely.nl/deel/2026-12-20.png",
+  "reel": "https://ideely.nl/deel/2026-12-20-reel.mp4",
+  "buffer": {
+   "linkedin": "6b261d5ed0c4ec9f2a3d22e9",
+   "instagram": "6b261d5fd0c4ec9f2a3d22ea",
+   "threads": "6b261d5f4d1fecd24a8c27a8"
+  },
+  "tiktok": {
+   "pakket": "https://ideely.nl/tiktok/",
+   "ideeen": [
+    1,
+    2,
+    3
+   ]
+  },
+  "proef_w51": "instagram als reel (5 dia's, 15 s); threads als thread van 2 zonder link in bericht 1",
+  "status": "ingepland voor 2026-12-20: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
  }
 ]
