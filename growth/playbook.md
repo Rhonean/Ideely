@@ -27,7 +27,7 @@ Sinds **2026-12-08** worden posts **direct ingepland** op hun tijdslot (geen goe
 Nooit: reageren op anderen, volgen, DM's sturen, advertenties, of iets plaatsen buiten deze drie kanalen.
 
 ## Wekelijks rapport (maandag)
-1. Haal uit Buffer de cijfers per post van de afgelopen week (bereik, interacties, klikken).
+1. Haal uit Buffer de cijfers per post van de afgelopen week (bereik, interacties, klikken). Vergelijk sinds 2026-12-21 ook Nederlandse en Engelse posts per kanaal (veld `lang` in posted.json; bron `<kanaal>_en` in de meting).
 2. Haal uit Supabase (project uqyeqahgclcprmnuzveq, tabel `events`): websitebezoek (`plat='site'`, kolom `book` bevat pad en `?src=`), nieuwe app-gebruikers (`ev='onboarded'`), gelezen boeken (`book_open`, `book_done`), per platform.
    Funnel per bron (sinds 2026-12-08): websitebezoek (`plat='site'`, `ev='open'`) → klik naar de app (`plat='site'`, `ev='cta'`) → aanmelding (`ev='onboarded'`, kolom `book` = `src:<bron>`, bijv. `src:linkedin`; zonder bron = leeg). De bron gaat van de website mee naar de webapp als `?src=`. Rapporteer de conversie per stap en per bron.
 3. Schrijf `growth/rapport-<jaar>-w<week>.md`: cijfers, top-3 en flop-3 posts, wat opvalt, en 3 concrete aanpassingen voor volgende week.
