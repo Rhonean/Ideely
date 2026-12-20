@@ -286,5 +286,29 @@
   },
   "proef_w51": "instagram als reel (5 dia's, 15 s); threads als thread van 2 zonder link in bericht 1",
   "status": "ingepland voor 2026-12-20: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
+ },
+ {
+  "datum": "2026-12-21",
+  "boek": "c-thinking-in-bets",
+  "idee": 1,
+  "titel": "Beoordeel niet op de uitkomst",
+  "slug": "thinking-in-bets-annie-duke",
+  "afbeelding": "https://ideely.nl/deel/2026-12-21.png",
+  "reel": "https://ideely.nl/deel/2026-12-21-reel.mp4",
+  "buffer": {
+   "linkedin": "6b276ef9544619e160e75106",
+   "instagram": "6b276efc8853afb10b0eb78a",
+   "threads": "6b276efeba690c34a123295b"
+  },
+  "tiktok": {
+   "pakket": "https://ideely.nl/tiktok/",
+   "ideeen": [
+    1,
+    3,
+    6
+   ]
+  },
+  "proef_w51": "instagram als reel (5 dia's, 15 s); threads als thread van 2 zonder link in bericht 1",
+  "status": "ingepland voor 2026-12-21: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
  }
 ]
