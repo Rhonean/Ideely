@@ -1,314 +1,345 @@
 [
- {
-  "datum": "2026-12-08",
-  "boek": "c-atomic-habits",
-  "idee": 2,
-  "titel": "Verander je identiteit",
-  "slug": "atomic-habits-james-clear",
-  "afbeelding": "https://ideely.nl/deel/2026-12-08.png",
-  "buffer": {
-   "linkedin": "6b171079ba6b7cd97f666213",
-   "instagram": "6b1710799b6489a2147bfcc2",
-   "threads": "6b17107a9349c7f92be03b9f"
+  {
+    "datum": "2026-12-08",
+    "boek": "c-atomic-habits",
+    "idee": 2,
+    "titel": "Verander je identiteit",
+    "slug": "atomic-habits-james-clear",
+    "afbeelding": "https://ideely.nl/deel/2026-12-08.png",
+    "buffer": {
+      "linkedin": "6b171079ba6b7cd97f666213",
+      "instagram": "6b1710799b6489a2147bfcc2",
+      "threads": "6b17107a9349c7f92be03b9f"
+    },
+    "status": "geplaatst"
   },
-  "status": "geplaatst"
- },
- {
-  "datum": "2026-12-09",
-  "boek": "c-extreme-ownership",
-  "idee": 1,
-  "titel": "Er zijn geen slechte teams",
-  "slug": "extreme-ownership-jocko-willink",
-  "afbeelding": "https://ideely.nl/deel/2026-12-09.png",
-  "buffer": {
-   "linkedin": "6b179cbdee2d0d488215b9df",
-   "instagram": "6b179cbee9a01f6c1ca3a9b6",
-   "threads": "6b179cbd7206e7ff620a5242"
+  {
+    "datum": "2026-12-09",
+    "boek": "c-extreme-ownership",
+    "idee": 1,
+    "titel": "Er zijn geen slechte teams",
+    "slug": "extreme-ownership-jocko-willink",
+    "afbeelding": "https://ideely.nl/deel/2026-12-09.png",
+    "buffer": {
+      "linkedin": "6b179cbdee2d0d488215b9df",
+      "instagram": "6b179cbee9a01f6c1ca3a9b6",
+      "threads": "6b179cbd7206e7ff620a5242"
+    },
+    "tiktok": {
+      "pakket": "https://ideely.nl/tiktok/",
+      "ideeen": [
+        0,
+        1,
+        3
+      ]
+    },
+    "status": "linkedin en threads al geplaatst op 2026-12-08 (door Sjoerd); instagram ingepland 2026-12-09 12:15"
   },
-  "tiktok": {
-   "pakket": "https://ideely.nl/tiktok/",
-   "ideeen": [
-    0,
-    1,
-    3
-   ]
+  {
+    "datum": "2026-12-10",
+    "boek": "c-deep-work",
+    "idee": 2,
+    "titel": "Aandachtsresidu",
+    "slug": "deep-work-cal-newport",
+    "afbeelding": "https://ideely.nl/deel/2026-12-10.png",
+    "buffer": {
+      "linkedin": "6b18ee286c8b830c7503aba5",
+      "threads": "6b18ee29e1411cd0877fe71c",
+      "instagram": "6b18f65be863bd92c5fd1937"
+    },
+    "tiktok": {
+      "pakket": "https://ideely.nl/tiktok/",
+      "ideeen": [
+        0,
+        2,
+        5
+      ]
+    },
+    "status": "ingepland voor 2026-12-10: linkedin 07:45, instagram 12:15 (na opnieuw koppelen Buffer), threads 19:30"
   },
-  "status": "linkedin en threads al geplaatst op 2026-12-08 (door Sjoerd); instagram ingepland 2026-12-09 12:15"
- },
- {
-  "datum": "2026-12-10",
-  "boek": "c-deep-work",
-  "idee": 2,
-  "titel": "Aandachtsresidu",
-  "slug": "deep-work-cal-newport",
-  "afbeelding": "https://ideely.nl/deel/2026-12-10.png",
-  "buffer": {
-   "linkedin": "6b18ee286c8b830c7503aba5",
-   "threads": "6b18ee29e1411cd0877fe71c",
-   "instagram": "6b18f65be863bd92c5fd1937"
+  {
+    "datum": "2026-12-11",
+    "boek": "c-housel",
+    "idee": 6,
+    "titel": "De paradox van de man in de auto",
+    "slug": "the-psychology-of-money-morgan-housel",
+    "afbeelding": "https://ideely.nl/deel/2026-12-11.png",
+    "buffer": {
+      "linkedin": "6b1a3fde563a660e279ee52c",
+      "instagram": "6b1a3fdeeaf8fcd7aca9016d",
+      "threads": "6b1a3fdeea9a707d3947d913"
+    },
+    "tiktok": {
+      "pakket": "https://ideely.nl/tiktok/",
+      "ideeen": [
+        6,
+        2,
+        7
+      ]
+    },
+    "status": "ingepland voor 2026-12-11: linkedin 07:45, instagram 12:15, threads 19:30"
   },
-  "tiktok": {
-   "pakket": "https://ideely.nl/tiktok/",
-   "ideeen": [
-    0,
-    2,
-    5
-   ]
+  {
+    "datum": "2026-12-12",
+    "boek": "c-voss",
+    "idee": 1,
+    "titel": "Spiegelen",
+    "slug": "never-split-the-difference-chris-voss",
+    "afbeelding": "https://ideely.nl/deel/2026-12-12.png",
+    "buffer": {
+      "linkedin": "6b1b9153d26164b7b9ebda90",
+      "instagram": "6b1b9153661563a3c287f87b",
+      "threads": "6b1b915304d05f6a7371d53d"
+    },
+    "tiktok": {
+      "pakket": "https://ideely.nl/tiktok/",
+      "ideeen": [
+        1,
+        2,
+        6
+      ]
+    },
+    "status": "ingepland voor 2026-12-12: linkedin 07:45, instagram 12:15, threads 19:30"
   },
-  "status": "ingepland voor 2026-12-10: linkedin 07:45, instagram 12:15 (na opnieuw koppelen Buffer), threads 19:30"
- },
- {
-  "datum": "2026-12-11",
-  "boek": "c-housel",
-  "idee": 6,
-  "titel": "De paradox van de man in de auto",
-  "slug": "the-psychology-of-money-morgan-housel",
-  "afbeelding": "https://ideely.nl/deel/2026-12-11.png",
-  "buffer": {
-   "linkedin": "6b1a3fde563a660e279ee52c",
-   "instagram": "6b1a3fdeeaf8fcd7aca9016d",
-   "threads": "6b1a3fdeea9a707d3947d913"
+  {
+    "datum": "2026-12-13",
+    "boek": "c-kahneman",
+    "idee": 1,
+    "titel": "Systeem 2 is lui",
+    "slug": "thinking-fast-and-slow-daniel-kahneman",
+    "afbeelding": "https://ideely.nl/deel/2026-12-13.png",
+    "buffer": {
+      "linkedin": "6b1ce188669944ad5fb7e89b",
+      "instagram": "6b1ce189bc9ba00e324bed54",
+      "threads": "6b1ce189eb81417f37f00e4a"
+    },
+    "tiktok": {
+      "pakket": "https://ideely.nl/tiktok/",
+      "ideeen": [
+        1,
+        3,
+        7
+      ]
+    },
+    "status": "ingepland voor 2026-12-13: linkedin 07:45, instagram 12:15, threads 19:30"
   },
-  "tiktok": {
-   "pakket": "https://ideely.nl/tiktok/",
-   "ideeen": [
-    6,
-    2,
-    7
-   ]
+  {
+    "datum": "2026-12-14",
+    "boek": "c-essentialism",
+    "idee": 4,
+    "titel": "Zeg vriendelijk nee",
+    "slug": "essentialism-greg-mckeown",
+    "afbeelding": "https://ideely.nl/deel/2026-12-14.png",
+    "buffer": {
+      "linkedin": "6b1e3449bee0e9daaec109e0",
+      "instagram": "6b1e3449cc218f1d97887ae7",
+      "threads": "6b1e344a2efac0defcfbb94d"
+    },
+    "tiktok": {
+      "pakket": "https://ideely.nl/tiktok/",
+      "ideeen": [
+        1,
+        3,
+        4
+      ]
+    },
+    "status": "ingepland voor 2026-12-14: linkedin 07:45, instagram 12:15, threads 19:30"
   },
-  "status": "ingepland voor 2026-12-11: linkedin 07:45, instagram 12:15, threads 19:30"
- },
- {
-  "datum": "2026-12-12",
-  "boek": "c-voss",
-  "idee": 1,
-  "titel": "Spiegelen",
-  "slug": "never-split-the-difference-chris-voss",
-  "afbeelding": "https://ideely.nl/deel/2026-12-12.png",
-  "buffer": {
-   "linkedin": "6b1b9153d26164b7b9ebda90",
-   "instagram": "6b1b9153661563a3c287f87b",
-   "threads": "6b1b915304d05f6a7371d53d"
+  {
+    "datum": "2026-12-15",
+    "boek": "c-meditations",
+    "idee": 2,
+    "titel": "Niet de dingen, maar je oordeel",
+    "slug": "meditations-marcus-aurelius",
+    "afbeelding": "https://ideely.nl/deel/2026-12-15.png",
+    "buffer": {
+      "linkedin": "6b1f8466cc218f1d97ec7e7c",
+      "instagram": "6b1f8472cc218f1d97ec8028",
+      "threads": "6b1f8467bee0e9daae24ff84"
+    },
+    "tiktok": {
+      "pakket": "https://ideely.nl/tiktok/",
+      "ideeen": [
+        1,
+        2,
+        3
+      ]
+    },
+    "status": "ingepland voor 2026-12-15: linkedin 07:45, instagram 12:15, threads 19:30"
   },
-  "tiktok": {
-   "pakket": "https://ideely.nl/tiktok/",
-   "ideeen": [
-    1,
-    2,
-    6
-   ]
+  {
+    "datum": "2026-12-16",
+    "boek": "c-mindset",
+    "idee": 2,
+    "titel": "Falen als oordeel of als informatie",
+    "slug": "mindset-the-new-psychology-of-success-carol-s-dweck",
+    "afbeelding": "https://ideely.nl/deel/2026-12-16.png",
+    "reel": "https://ideely.nl/deel/2026-12-16-reel.mp4",
+    "buffer": {
+      "linkedin": "6b20d65676fbc494e9a3b4bc",
+      "instagram": "6b20d65776fbc494e9a3b4bd",
+      "threads": "6b20d657eb329bc9ebc9c5b3"
+    },
+    "tiktok": {
+      "pakket": "https://ideely.nl/tiktok/",
+      "ideeen": [
+        0,
+        2,
+        4
+      ]
+    },
+    "proef_w51": "instagram als reel (5 dia's, 15 s); threads als thread van 2 zonder link in bericht 1",
+    "status": "ingepland voor 2026-12-16: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
   },
-  "status": "ingepland voor 2026-12-12: linkedin 07:45, instagram 12:15, threads 19:30"
- },
- {
-  "datum": "2026-12-13",
-  "boek": "c-kahneman",
-  "idee": 1,
-  "titel": "Systeem 2 is lui",
-  "slug": "thinking-fast-and-slow-daniel-kahneman",
-  "afbeelding": "https://ideely.nl/deel/2026-12-13.png",
-  "buffer": {
-   "linkedin": "6b1ce188669944ad5fb7e89b",
-   "instagram": "6b1ce189bc9ba00e324bed54",
-   "threads": "6b1ce189eb81417f37f00e4a"
+  {
+    "datum": "2026-12-17",
+    "boek": "c-made-to-stick",
+    "idee": 0,
+    "titel": "De vloek van kennis",
+    "slug": "made-to-stick-chip-heath",
+    "afbeelding": "https://ideely.nl/deel/2026-12-17.png",
+    "reel": "https://ideely.nl/deel/2026-12-17-reel.mp4",
+    "buffer": {
+      "linkedin": "6b2227ac3bd148c2c9b0279e",
+      "instagram": "6b2227ac7015302f331f879b",
+      "threads": "6b2227ad15fab30c3c5be5c8"
+    },
+    "tiktok": {
+      "pakket": "https://ideely.nl/tiktok/",
+      "ideeen": [
+        0,
+        1,
+        3
+      ]
+    },
+    "proef_w51": "instagram als reel (5 dia's, 15 s); threads als thread van 2 zonder link in bericht 1",
+    "status": "ingepland voor 2026-12-17: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
   },
-  "tiktok": {
-   "pakket": "https://ideely.nl/tiktok/",
-   "ideeen": [
-    1,
-    3,
-    7
-   ]
+  {
+    "datum": "2026-12-18",
+    "boek": "c-four-thousand-weeks",
+    "idee": 1,
+    "titel": "De efficiëntievalkuil",
+    "slug": "four-thousand-weeks-oliver-burkeman",
+    "afbeelding": "https://ideely.nl/deel/2026-12-18.png",
+    "reel": "https://ideely.nl/deel/2026-12-18-reel.mp4",
+    "buffer": {
+      "linkedin": "6b237931df101201b0d7a260",
+      "instagram": "6b2379317f34d5a51fdb99ba",
+      "threads": "6b237931df101201b0d7a262"
+    },
+    "tiktok": {
+      "pakket": "https://ideely.nl/tiktok/",
+      "ideeen": [
+        0,
+        1,
+        2
+      ]
+    },
+    "proef_w51": "instagram als reel (5 dia's, 15 s); threads als thread van 2 zonder link in bericht 1",
+    "status": "ingepland voor 2026-12-18: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
   },
-  "status": "ingepland voor 2026-12-13: linkedin 07:45, instagram 12:15, threads 19:30"
- },
- {
-  "datum": "2026-12-14",
-  "boek": "c-essentialism",
-  "idee": 4,
-  "titel": "Zeg vriendelijk nee",
-  "slug": "essentialism-greg-mckeown",
-  "afbeelding": "https://ideely.nl/deel/2026-12-14.png",
-  "buffer": {
-   "linkedin": "6b1e3449bee0e9daaec109e0",
-   "instagram": "6b1e3449cc218f1d97887ae7",
-   "threads": "6b1e344a2efac0defcfbb94d"
+  {
+    "datum": "2026-12-19",
+    "boek": "c-rest",
+    "idee": 4,
+    "titel": "Stoppen op het goede moment",
+    "slug": "rest-alex-soojung-kim-pang",
+    "afbeelding": "https://ideely.nl/deel/2026-12-19.png",
+    "reel": "https://ideely.nl/deel/2026-12-19-reel.mp4",
+    "buffer": {
+      "linkedin": "6b24caa1081fd37b14a5744b",
+      "instagram": "6b24caa24242b7afb62d63ee",
+      "threads": "6b24caa293eccca857b59c79"
+    },
+    "tiktok": {
+      "pakket": "https://ideely.nl/tiktok/",
+      "ideeen": [
+        0,
+        3,
+        4
+      ]
+    },
+    "proef_w51": "instagram als reel (5 dia's, 15 s); threads als thread van 2 zonder link in bericht 1",
+    "status": "ingepland voor 2026-12-19: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
   },
-  "tiktok": {
-   "pakket": "https://ideely.nl/tiktok/",
-   "ideeen": [
-    1,
-    3,
-    4
-   ]
+  {
+    "datum": "2026-12-20",
+    "boek": "c-tiny-habits",
+    "idee": 3,
+    "titel": "Een vast ankermoment",
+    "slug": "tiny-habits-bj-fogg",
+    "afbeelding": "https://ideely.nl/deel/2026-12-20.png",
+    "reel": "https://ideely.nl/deel/2026-12-20-reel.mp4",
+    "buffer": {
+      "linkedin": "6b261d5ed0c4ec9f2a3d22e9",
+      "instagram": "6b261d5fd0c4ec9f2a3d22ea",
+      "threads": "6b261d5f4d1fecd24a8c27a8"
+    },
+    "tiktok": {
+      "pakket": "https://ideely.nl/tiktok/",
+      "ideeen": [
+        1,
+        2,
+        3
+      ]
+    },
+    "proef_w51": "instagram als reel (5 dia's, 15 s); threads als thread van 2 zonder link in bericht 1",
+    "status": "ingepland voor 2026-12-20: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
   },
-  "status": "ingepland voor 2026-12-14: linkedin 07:45, instagram 12:15, threads 19:30"
- },
- {
-  "datum": "2026-12-15",
-  "boek": "c-meditations",
-  "idee": 2,
-  "titel": "Niet de dingen, maar je oordeel",
-  "slug": "meditations-marcus-aurelius",
-  "afbeelding": "https://ideely.nl/deel/2026-12-15.png",
-  "buffer": {
-   "linkedin": "6b1f8466cc218f1d97ec7e7c",
-   "instagram": "6b1f8472cc218f1d97ec8028",
-   "threads": "6b1f8467bee0e9daae24ff84"
+  {
+    "datum": "2026-12-21",
+    "boek": "c-thinking-in-bets",
+    "idee": 1,
+    "titel": "Beoordeel niet op de uitkomst",
+    "slug": "thinking-in-bets-annie-duke",
+    "afbeelding": "https://ideely.nl/deel/2026-12-21.png",
+    "reel": "https://ideely.nl/deel/2026-12-21-reel.mp4",
+    "buffer": {
+      "linkedin": "6b276ef9544619e160e75106",
+      "instagram": "6b276efc8853afb10b0eb78a",
+      "threads": "6b276efeba690c34a123295b"
+    },
+    "tiktok": {
+      "pakket": "https://ideely.nl/tiktok/",
+      "ideeen": [
+        1,
+        3,
+        6
+      ]
+    },
+    "proef_w51": "instagram als reel (5 dia's, 15 s); threads als thread van 2 zonder link in bericht 1",
+    "status": "ingepland voor 2026-12-21: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
   },
-  "tiktok": {
-   "pakket": "https://ideely.nl/tiktok/",
-   "ideeen": [
-    1,
-    2,
-    3
-   ]
-  },
-  "status": "ingepland voor 2026-12-15: linkedin 07:45, instagram 12:15, threads 19:30"
- },
- {
-  "datum": "2026-12-16",
-  "boek": "c-mindset",
-  "idee": 2,
-  "titel": "Falen als oordeel of als informatie",
-  "slug": "mindset-the-new-psychology-of-success-carol-s-dweck",
-  "afbeelding": "https://ideely.nl/deel/2026-12-16.png",
-  "reel": "https://ideely.nl/deel/2026-12-16-reel.mp4",
-  "buffer": {
-   "linkedin": "6b20d65676fbc494e9a3b4bc",
-   "instagram": "6b20d65776fbc494e9a3b4bd",
-   "threads": "6b20d657eb329bc9ebc9c5b3"
-  },
-  "tiktok": {
-   "pakket": "https://ideely.nl/tiktok/",
-   "ideeen": [
-    0,
-    2,
-    4
-   ]
-  },
-  "proef_w51": "instagram als reel (5 dia's, 15 s); threads als thread van 2 zonder link in bericht 1",
-  "status": "ingepland voor 2026-12-16: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
- },
- {
-  "datum": "2026-12-17",
-  "boek": "c-made-to-stick",
-  "idee": 0,
-  "titel": "De vloek van kennis",
-  "slug": "made-to-stick-chip-heath",
-  "afbeelding": "https://ideely.nl/deel/2026-12-17.png",
-  "reel": "https://ideely.nl/deel/2026-12-17-reel.mp4",
-  "buffer": {
-   "linkedin": "6b2227ac3bd148c2c9b0279e",
-   "instagram": "6b2227ac7015302f331f879b",
-   "threads": "6b2227ad15fab30c3c5be5c8"
-  },
-  "tiktok": {
-   "pakket": "https://ideely.nl/tiktok/",
-   "ideeen": [
-    0,
-    1,
-    3
-   ]
-  },
-  "proef_w51": "instagram als reel (5 dia's, 15 s); threads als thread van 2 zonder link in bericht 1",
-  "status": "ingepland voor 2026-12-17: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
- },
- {
-  "datum": "2026-12-18",
-  "boek": "c-four-thousand-weeks",
-  "idee": 1,
-  "titel": "De efficiëntievalkuil",
-  "slug": "four-thousand-weeks-oliver-burkeman",
-  "afbeelding": "https://ideely.nl/deel/2026-12-18.png",
-  "reel": "https://ideely.nl/deel/2026-12-18-reel.mp4",
-  "buffer": {
-   "linkedin": "6b237931df101201b0d7a260",
-   "instagram": "6b2379317f34d5a51fdb99ba",
-   "threads": "6b237931df101201b0d7a262"
-  },
-  "tiktok": {
-   "pakket": "https://ideely.nl/tiktok/",
-   "ideeen": [
-    0,
-    1,
-    2
-   ]
-  },
-  "proef_w51": "instagram als reel (5 dia's, 15 s); threads als thread van 2 zonder link in bericht 1",
-  "status": "ingepland voor 2026-12-18: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
- },
- {
-  "datum": "2026-12-19",
-  "boek": "c-rest",
-  "idee": 4,
-  "titel": "Stoppen op het goede moment",
-  "slug": "rest-alex-soojung-kim-pang",
-  "afbeelding": "https://ideely.nl/deel/2026-12-19.png",
-  "reel": "https://ideely.nl/deel/2026-12-19-reel.mp4",
-  "buffer": {
-   "linkedin": "6b24caa1081fd37b14a5744b",
-   "instagram": "6b24caa24242b7afb62d63ee",
-   "threads": "6b24caa293eccca857b59c79"
-  },
-  "tiktok": {
-   "pakket": "https://ideely.nl/tiktok/",
-   "ideeen": [
-    0,
-    3,
-    4
-   ]
-  },
-  "proef_w51": "instagram als reel (5 dia's, 15 s); threads als thread van 2 zonder link in bericht 1",
-  "status": "ingepland voor 2026-12-19: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
- },
- {
-  "datum": "2026-12-20",
-  "boek": "c-tiny-habits",
-  "idee": 3,
-  "titel": "Een vast ankermoment",
-  "slug": "tiny-habits-bj-fogg",
-  "afbeelding": "https://ideely.nl/deel/2026-12-20.png",
-  "reel": "https://ideely.nl/deel/2026-12-20-reel.mp4",
-  "buffer": {
-   "linkedin": "6b261d5ed0c4ec9f2a3d22e9",
-   "instagram": "6b261d5fd0c4ec9f2a3d22ea",
-   "threads": "6b261d5f4d1fecd24a8c27a8"
-  },
-  "tiktok": {
-   "pakket": "https://ideely.nl/tiktok/",
-   "ideeen": [
-    1,
-    2,
-    3
-   ]
-  },
-  "proef_w51": "instagram als reel (5 dia's, 15 s); threads als thread van 2 zonder link in bericht 1",
-  "status": "ingepland voor 2026-12-20: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
- },
- {
-  "datum": "2026-12-21",
-  "boek": "c-thinking-in-bets",
-  "idee": 1,
-  "titel": "Beoordeel niet op de uitkomst",
-  "slug": "thinking-in-bets-annie-duke",
-  "afbeelding": "https://ideely.nl/deel/2026-12-21.png",
-  "reel": "https://ideely.nl/deel/2026-12-21-reel.mp4",
-  "buffer": {
-   "linkedin": "6b276ef9544619e160e75106",
-   "instagram": "6b276efc8853afb10b0eb78a",
-   "threads": "6b276efeba690c34a123295b"
-  },
-  "tiktok": {
-   "pakket": "https://ideely.nl/tiktok/",
-   "ideeen": [
-    1,
-    3,
-    6
-   ]
-  },
-  "proef_w51": "instagram als reel (5 dia's, 15 s); threads als thread van 2 zonder link in bericht 1",
-  "status": "ingepland voor 2026-12-21: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
- }
+  {
+    "datum": "2026-12-22",
+    "boek": "c-radical-candor",
+    "idee": 3,
+    "titel": "Vraag eerst om feedback",
+    "slug": "radical-candor-kim-scott",
+    "afbeelding": "https://ideely.nl/deel/2026-12-22.png",
+    "reel": "https://ideely.nl/deel/2026-12-22-reel.mp4",
+    "buffer": {
+      "linkedin": "6b28bf180a2e7b2b42c12f37",
+      "instagram": "6b28bf18544619e160636953",
+      "threads": "6b28bf19e5e3a1422b51209d"
+    },
+    "lang": {
+      "linkedin": "nl",
+      "instagram": "nl",
+      "threads": "nl",
+      "tiktok": "nl"
+    },
+    "tiktok": {
+      "pakket": "https://ideely.nl/tiktok/",
+      "ideeen": [
+        1,
+        3,
+        4
+      ],
+      "lang": "nl"
+    },
+    "proef_w51": "instagram als reel (5 dia's, 15 s); threads als thread van 2 zonder link in bericht 1",
+    "status": "ingepland voor 2026-12-22: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
+  }
 ]
