@@ -341,5 +341,41 @@
     },
     "proef_w51": "instagram als reel (5 dia's, 15 s); threads als thread van 2 zonder link in bericht 1",
     "status": "ingepland voor 2026-12-22: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
+  },
+  {
+    "datum": "2026-12-23",
+    "boek": "c-mom-test",
+    "idee": 0,
+    "titel": "Iedereen liegt over je idee",
+    "titel_en": "Everyone lies about your idea",
+    "slug": "the-mom-test-rob-fitzpatrick",
+    "afbeelding": "https://ideely.nl/deel/2026-12-23.png",
+    "reel": "https://ideely.nl/deel/2026-12-23-reel.mp4",
+    "buffer": {
+      "linkedin": "6b2a121763db521ce127f012",
+      "instagram": "6b2a1218b3fbd43a63b9ce85",
+      "threads": "6b2a121ab3b57be55d21c316"
+    },
+    "lang": {
+      "linkedin": "en",
+      "instagram": "en",
+      "threads": "en",
+      "tiktok": "nl"
+    },
+    "links": {
+      "linkedin": "https://ideely.nl/app/?boek=c-mom-test&utm_source=linkedin_en",
+      "threads": "https://ideely.nl/app/?boek=c-mom-test&utm_source=threads_en"
+    },
+    "tiktok": {
+      "pakket": "https://ideely.nl/tiktok/",
+      "ideeen": [
+        0,
+        2,
+        4
+      ],
+      "lang": "nl"
+    },
+    "proef_w52": "reel 5 dia's x 2 s (10 s), dia 1 = haak; geen muziek (search_instagram_audio vereist koppeling via Facebook Login); linkedin met afbeelding; threads opent met scene, eindigt met opdracht, bericht 2 alleen link",
+    "status": "ingepland voor 2026-12-23: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
   }
 ]
