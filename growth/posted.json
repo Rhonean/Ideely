@@ -377,5 +377,40 @@
     },
     "proef_w52": "reel 5 dia's x 2 s (10 s), dia 1 = haak; geen muziek (search_instagram_audio vereist koppeling via Facebook Login); linkedin met afbeelding; threads opent met scene, eindigt met opdracht, bericht 2 alleen link",
     "status": "ingepland voor 2026-12-23: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
+  },
+  {
+    "datum": "2026-12-24",
+    "boek": "c-carnegie",
+    "idee": 4,
+    "titel": "Win geen discussies",
+    "slug": "how-to-win-friends-and-influence-people-dale-carnegie",
+    "afbeelding": "https://ideely.nl/deel/2026-12-24.png",
+    "reel": "https://ideely.nl/deel/2026-12-24-reel.mp4",
+    "buffer": {
+      "linkedin": "6b2b637f26d3a0dbe56cefca",
+      "instagram": "6b2b6383a7f3c17585c17e51",
+      "threads": "6b2b6387a7f3c17585c18292"
+    },
+    "lang": {
+      "linkedin": "nl",
+      "instagram": "nl",
+      "threads": "nl",
+      "tiktok": "nl"
+    },
+    "links": {
+      "linkedin": "https://ideely.nl/boek/how-to-win-friends-and-influence-people-dale-carnegie/?utm_source=linkedin&utm_campaign=dagidee",
+      "threads": "https://ideely.nl/boek/how-to-win-friends-and-influence-people-dale-carnegie/?utm_source=threads&utm_campaign=dagidee"
+    },
+    "tiktok": {
+      "pakket": "https://ideely.nl/tiktok/",
+      "ideeen": [
+        4,
+        3,
+        1
+      ],
+      "lang": "nl"
+    },
+    "proef_w52": "reel 5 dia's x 2 s (10 s), dia 1 = haak; geen muziek (search_instagram_audio vereist koppeling via Facebook Login); linkedin met afbeelding; threads opent met scene, eindigt met opdracht, bericht 2 alleen link",
+    "status": "ingepland voor 2026-12-24: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
   }
 ]
