@@ -412,5 +412,42 @@
     },
     "proef_w52": "reel 5 dia's x 2 s (10 s), dia 1 = haak; geen muziek (search_instagram_audio vereist koppeling via Facebook Login); linkedin met afbeelding; threads opent met scene, eindigt met opdracht, bericht 2 alleen link",
     "status": "ingepland voor 2026-12-24: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
+  },
+  {
+    "datum": "2026-12-25",
+    "boek": "c-frankl",
+    "idee": 4,
+    "titel": "Liefde als houvast",
+    "titel_en": "Love as something to hold on to",
+    "slug": "man-s-search-for-meaning-viktor-e-frankl",
+    "afbeelding": "https://ideely.nl/deel/2026-12-25.png",
+    "afbeelding_en": "https://ideely.nl/deel/2026-12-25-en.png",
+    "reel": "https://ideely.nl/deel/2026-12-25-reel.mp4",
+    "buffer": {
+      "linkedin": "6b2cb3dc2880381f1938c5bf",
+      "instagram": "6b2cb3dd19ced2050a959a1c",
+      "threads": "6b2cb3ddf4651c6202d97571"
+    },
+    "lang": {
+      "linkedin": "en",
+      "instagram": "nl",
+      "threads": "nl",
+      "tiktok": "nl"
+    },
+    "links": {
+      "linkedin": "https://ideely.nl/app/?boek=c-frankl&utm_source=linkedin_en",
+      "threads": "https://ideely.nl/boek/man-s-search-for-meaning-viktor-e-frankl/?utm_source=threads&utm_campaign=dagidee"
+    },
+    "tiktok": {
+      "pakket": "https://ideely.nl/tiktok/",
+      "ideeen": [
+        4,
+        2,
+        1
+      ],
+      "lang": "nl"
+    },
+    "proef_w52": "reel 5 dia's x 2 s (10 s), dia 1 = haak; geen muziek (search_instagram_audio vereist koppeling via Facebook Login); linkedin met Engelse afbeelding; threads opent met scene, eindigt met opdracht, bericht 2 alleen link",
+    "status": "ingepland voor 2026-12-25: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
   }
 ]
