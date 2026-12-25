@@ -449,5 +449,42 @@
     },
     "proef_w52": "reel 5 dia's x 2 s (10 s), dia 1 = haak; geen muziek (search_instagram_audio vereist koppeling via Facebook Login); linkedin met Engelse afbeelding; threads opent met scene, eindigt met opdracht, bericht 2 alleen link",
     "status": "ingepland voor 2026-12-25: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
+  },
+  {
+    "datum": "2026-12-26",
+    "boek": "c-gtd",
+    "idee": 0,
+    "titel": "Je hoofd is om ideeën te hebben",
+    "titel_en": "Your head is for having ideas",
+    "slug": "getting-things-done-david-allen",
+    "afbeelding": "https://ideely.nl/deel/2026-12-26.png",
+    "afbeelding_nl": "https://ideely.nl/deel/2026-12-26-nl.png",
+    "reel": "https://ideely.nl/deel/2026-12-26-reel.mp4",
+    "buffer": {
+      "linkedin": "6b2e067e3b7750b7ea6d6181",
+      "instagram": "6b2e06853b7750b7ea6d6dd8",
+      "threads": "6b2e06869150bd720a1f0ed4"
+    },
+    "lang": {
+      "linkedin": "nl",
+      "instagram": "en",
+      "threads": "en",
+      "tiktok": "nl"
+    },
+    "links": {
+      "linkedin": "https://ideely.nl/boek/getting-things-done-david-allen/?utm_source=linkedin&utm_campaign=dagidee",
+      "threads": "https://ideely.nl/app/?boek=c-gtd&utm_source=threads_en"
+    },
+    "tiktok": {
+      "pakket": "https://ideely.nl/tiktok/",
+      "ideeen": [
+        0,
+        3,
+        2
+      ],
+      "lang": "nl"
+    },
+    "proef_w52": "reel 5 dia's x 2 s (10 s, EN), dia 1 = haak; geen muziek (search_instagram_audio vereist koppeling via Facebook Login); linkedin met Nederlandse afbeelding; threads opent met scene, eindigt met opdracht, bericht 2 alleen link",
+    "status": "ingepland voor 2026-12-26: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
   }
 ]
