@@ -27,6 +27,7 @@ jobs:
           cp -r site/. _site/
           cp voorwaarden.html privacy.html _site/
           cp index.html sw.js manifest.webmanifest icon.svg icon-180.png icon-192.png icon-512.png _site/app/
+          curl -sf -X POST "https://uqyeqahgclcprmnuzveq.supabase.co/rest/v1/rpc/site_summaries" -H "apikey: sb_publishable_uTlhhg0LBvjBoxWroskYRw_y9a9zSl5" -H "content-type: application/json" -d '{}' -o site-summaries.json || echo "[]" > site-summaries.json
           node scripts/build-book-pages.mjs _site
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5

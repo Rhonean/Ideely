@@ -28,6 +28,21 @@ document.querySelectorAll('a[href^="/app/"]').forEach(a=>{const u=new URL(a.href
 </body></html>`;
 
 const books = CATALOG.filter((b) => b.summary && b.ideas?.length >= 5);
+// Aanvulling: lijstboeken waarvan een gecontroleerde Nederlandse samenvatting bestaat (opgehaald door pages.yml uit Supabase, rpc site_summaries).
+try {
+  const LIST = JSON.parse(html.match(/id="booklist">([\s\S]*?)<\/script>/)[1]);
+  const meta = Object.fromEntries(LIST.map(([id, topic, title, author, year]) => [id, { id, topic, title, author, year }]));
+  const extra = fs.existsSync("site-summaries.json") ? JSON.parse(fs.readFileSync("site-summaries.json", "utf8")) : [];
+  const have = new Set(books.map((b) => b.id));
+  let n = 0;
+  for (const row of Array.isArray(extra) ? extra : []) {
+    const m = meta[row.id], d = row.data || {};
+    if (!m || have.has(row.id) || !d.summary || !(d.ideas?.length >= 7)) continue;
+    books.push({ ...m, titleNl: d.titleNl || null, summary: d.summary, ideas: d.ideas.map((x) => [x.title, x.body, x.apply || ""]) });
+    have.add(row.id); n++;
+  }
+  console.log(`boekpagina's: ${books.length - n} handgeschreven + ${n} uit gecontroleerde samenvattingen`);
+} catch (e) { console.log("aanvullende boekpagina's overgeslagen:", e.message); }
 const pages = [];
 for (const b of books) {
   const slug = slugOf(b), url = `${SITE}/boek/${slug}/`;
