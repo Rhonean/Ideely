@@ -1087,7 +1087,8 @@ function trackOpen(){const d=dayKey();if(S.prof.lastOpen!==d){S.prof.lastOpen=d;
 /* Openbare SDK-sleutels van RevenueCat (geen geheim; ze staan altijd in de app) */
 const RC_KEYS={android:"goog_TCDTWrWrewaQueEjuicriiLPHAw",ios:""};
 const RC_ENTITLEMENT="premium";
-const GATED=NATIVE&&!!RC_KEYS[PLATFORM];
+/* In de app: betalen via de winkel. Op de website: dezelfde gratis grens, Premium neem je in de Android-app */
+const GATED=NATIVE?!!RC_KEYS[PLATFORM]:true;
 let PREMIUM=(()=>{try{return localStorage.getItem("ideely-premium")==="1"}catch{return false}})();
 function setPremium(v){PREMIUM=!!v;try{localStorage.setItem("ideely-premium",v?"1":"0")}catch{}render()}
 /* Gesloten test: tot en met deze datum is Premium gratis in de Play-versie. Vóór de productieversie weghalen of vervroegen. */
@@ -1162,6 +1163,13 @@ function renderPaywall(reason){
       <small>${pwPick==="ANNUAL"&&trial?T("Daarna ","Then ","Danach ")+esc(yr?.product?.priceString||"")+T(" per jaar. "," a year. "," pro Jahr. "):""}${T(`Opzeggen kan altijd via je ${store}-account.`,`Cancel any time in your ${store} account.`,`Kündigen jederzeit über dein ${store}-Konto.`)}</small>
       <div class="pw-legal"><button id="pwrestore">${T("Aankoop herstellen","Restore purchase","Kauf wiederherstellen")}</button><a href="${SITE}/voorwaarden.html" target="_blank" rel="noopener">${T("Voorwaarden","Terms","Bedingungen")}</a><a href="${SITE}/privacy.html" target="_blank" rel="noopener">${T("Privacy","Privacy","Datenschutz")}</a></div>
     </div>`;
+  if(!NATIVE){
+    PW.querySelector(".plans")?.remove();
+    PW.querySelector(".ob-foot").innerHTML=`<a class="btn wide" id="pwplay" style="display:block;text-align:center;text-decoration:none" href="https://play.google.com/store/apps/details?id=nl.procontrolworks.ideely" target="_blank" rel="noopener">${T("Neem Premium in de Android-app","Get Premium in the Android app","Premium in der Android-App holen")}</a>
+      <small>${T("Premium (€3,99 per maand of €39,99 per jaar, 7 dagen gratis bij het jaarabonnement) neem je in de Android-app. Een iPhone-versie volgt. Op de website lees je elke dag een boek gratis.","Premium (€3.99 a month or €39.99 a year, 7 days free on the yearly plan) is available in the Android app. An iPhone version is coming. On the website you can read one book a day for free.","Premium (3,99 € im Monat oder 39,99 € im Jahr, 7 Tage gratis beim Jahresabo) gibt es in der Android-App. Eine iPhone-Version folgt. Auf der Website liest du jeden Tag ein Buch kostenlos.")}</small>
+      <div class="pw-legal"><a href="${SITE}/voorwaarden.html" target="_blank" rel="noopener">${T("Voorwaarden","Terms","Bedingungen")}</a><a href="${SITE}/privacy.html" target="_blank" rel="noopener">${T("Privacy","Privacy","Datenschutz")}</a></div>`;
+    document.getElementById("pwplay").onclick=()=>track("paywall","web_to_play");
+    document.getElementById("pwclose").onclick=closePaywall;return}
   document.getElementById("pwclose").onclick=closePaywall;
   PW.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>{pwPick=b.dataset.plan;renderPaywall(reason)});
   document.getElementById("pwbuy").onclick=()=>buy(reason);
