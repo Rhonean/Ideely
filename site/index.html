@@ -296,7 +296,7 @@ footer a:hover{color:var(--ink)}
 
 <script>
 /* Link naar Google Play: invullen zodra de app openbaar is, dan wordt de knop actief */
-const PLAY_URL = "";
+const PLAY_URL = "https://play.google.com/store/apps/details?id=nl.procontrolworks.ideely";
 const pb = document.getElementById("playbtn");
 if (PLAY_URL) { pb.href = PLAY_URL; pb.removeAttribute("aria-disabled"); document.getElementById("playsmall").textContent = "Download in"; }
 else pb.addEventListener("click", e => e.preventDefault());
