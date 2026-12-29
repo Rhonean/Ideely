@@ -593,5 +593,42 @@
     },
     "proef_w52": "reel 5 dia's x 2 s (10 s, NL), dia 1 = haak zonder 'Swipe'; geen muziek (search_instagram_audio vereist koppeling via Facebook Login); linkedin met Nederlandse afbeelding; threads opent met scene, eindigt met opdracht, bericht 2 alleen link",
     "status": "ingepland voor 2026-12-29: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
+  },
+  {
+    "datum": "2026-12-30",
+    "boek": "c-crucial-conversations",
+    "idee": 5,
+    "titel": "Beheers je verhalen",
+    "titel_en": "Master your stories",
+    "slug": "crucial-conversations-kerry-patterson",
+    "afbeelding": "https://ideely.nl/deel/2026-12-30.png",
+    "reel": "https://ideely.nl/deel/2026-12-30-reel.mp4",
+    "buffer": {
+      "linkedin": "6b334b794d86a6890ebe1c6d",
+      "instagram": "6b334b7928d8733306e839ca",
+      "threads": "6b334b7a7ea0379e221bf584"
+    },
+    "lang": {
+      "linkedin": "en",
+      "instagram": "en",
+      "threads": "en",
+      "tiktok": "nl"
+    },
+    "linkedin_formaat": "tekst",
+    "links": {
+      "linkedin": "https://ideely.nl/app/?boek=c-crucial-conversations&utm_source=linkedin_en",
+      "threads": "https://ideely.nl/app/?boek=c-crucial-conversations&utm_source=threads_en"
+    },
+    "tiktok": {
+      "pakket": "https://ideely.nl/tiktok/",
+      "ideeen": [
+        5,
+        3,
+        4
+      ],
+      "lang": "nl"
+    },
+    "proef_w53": "linkedin EN alleen tekst; haak jij-situatie (appje gelezen, geen antwoord) op alle kanalen; communicatie-onderwerp; reel 5 dia's x 2 s (10 s, EN) zonder audio; threads thread van 2 zonder slotopdracht, bericht 2 alleen link",
+    "status": "ingepland voor 2026-12-30: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
   }
 ]
