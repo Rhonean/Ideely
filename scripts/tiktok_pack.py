@@ -64,7 +64,7 @@ def main():
     by = f"{b['title']} · {b['author']}"
     slide_text([(o.hook, 92, 700, CREAM, 50), (by, 44, 500, PEACH, 0)], os.path.join(outdir, "1.png"), "Swipe »")
     for n, i in enumerate(idx[:3], start=2):
-        t, body = b["ideas"][i][0], b["ideas"][i][1]
+        t, body = re.sub(r"^\d+\.\s*", "", b["ideas"][i][0]), b["ideas"][i][1]
         slide_text([(f"{n - 1}.", 60, 700, PEACH, 10), (t, 76, 700, CREAM, 44), (sentences(body, 330), 44, 400, (230, 236, 233), 0)],
                    os.path.join(outdir, f"{n}.png"), by)
     rest = len(b["ideas"]) - 3
