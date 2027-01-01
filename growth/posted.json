@@ -704,5 +704,43 @@
   },
   "proef_w53": "linkedin EN alleen tekst; haak jij-situatie (broer te laat op nieuwjaarsdag) op alle kanalen; communicatie-onderwerp; reel 5 dia's x 2 s (10 s, NL) zonder audio, dia 1 zonder 'Swipe'; threads thread van 2 zonder slotopdracht, bericht 2 alleen link",
   "status": "ingepland voor 2027-01-01: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
+ },
+ {
+  "datum": "2027-01-02",
+  "boek": "c-getting-to-yes",
+  "idee": 2,
+  "titel": "Richt je op belangen",
+  "titel_en": "Focus on interests",
+  "slug": "getting-to-yes-roger-fisher",
+  "afbeelding": "https://ideely.nl/deel/2027-01-02.png",
+  "reel": "https://ideely.nl/deel/2027-01-02-reel.mp4",
+  "carrousel": "https://ideely.nl/deel/2027-01-02-carrousel.pdf",
+  "buffer": {
+   "linkedin": "6b3741187dc5efb273107503",
+   "instagram": "6b3741194ded4d9c91c93c49",
+   "threads": "6b37411957624d7ef794f311"
+  },
+  "lang": {
+   "linkedin": "nl",
+   "instagram": "en",
+   "threads": "en",
+   "tiktok": "nl"
+  },
+  "linkedin_formaat": "carrousel",
+  "links": {
+   "linkedin": "https://ideely.nl/boek/getting-to-yes-roger-fisher/?utm_source=linkedin&utm_campaign=dagidee",
+   "threads": "https://ideely.nl/app/?boek=c-getting-to-yes&utm_source=threads_en"
+  },
+  "tiktok": {
+   "pakket": "https://ideely.nl/tiktok/",
+   "ideeen": [
+    2,
+    1,
+    5
+   ],
+   "lang": "nl"
+  },
+  "proef_w53": "linkedin NL carrousel (5 dia's TikTok-pakket als PDF); haak jij-situatie (raam open of dicht met huisgenoot, zaterdag) op alle kanalen; communicatie-onderwerp; reel 5 dia's x 2 s (10 s, EN) zonder audio, dia 1 zonder 'Swipe'; threads thread van 2 zonder slotopdracht, bericht 2 alleen link",
+  "status": "ingepland voor 2027-01-02: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
  }
 ]
