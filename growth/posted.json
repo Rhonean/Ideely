@@ -742,5 +742,42 @@
   },
   "proef_w53": "linkedin NL carrousel (5 dia's TikTok-pakket als PDF); haak jij-situatie (raam open of dicht met huisgenoot, zaterdag) op alle kanalen; communicatie-onderwerp; reel 5 dia's x 2 s (10 s, EN) zonder audio, dia 1 zonder 'Swipe'; threads thread van 2 zonder slotopdracht, bericht 2 alleen link",
   "status": "ingepland voor 2027-01-02: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
+ },
+ {
+  "datum": "2027-01-03",
+  "boek": "c-thanks-feedback",
+  "idee": 1,
+  "titel": "Drie soorten feedback",
+  "slug": "thanks-for-the-feedback-douglas-stone",
+  "afbeelding": "https://ideely.nl/deel/2027-01-03.png",
+  "reel": "https://ideely.nl/deel/2027-01-03-reel.mp4",
+  "carrousel": "https://ideely.nl/deel/2027-01-03-carrousel.pdf",
+  "buffer": {
+   "linkedin": "6b38925c4ded4d9c9159f2cc",
+   "instagram": "6b38925c85d68a419c9d4cb6",
+   "threads": "6b38925c57624d7ef728a541"
+  },
+  "lang": {
+   "linkedin": "nl",
+   "instagram": "nl",
+   "threads": "nl",
+   "tiktok": "nl"
+  },
+  "linkedin_formaat": "carrousel",
+  "links": {
+   "linkedin": "https://ideely.nl/boek/thanks-for-the-feedback-douglas-stone/?utm_source=linkedin&utm_campaign=dagidee",
+   "threads": "https://ideely.nl/boek/thanks-for-the-feedback-douglas-stone/?utm_source=threads&utm_campaign=dagidee"
+  },
+  "tiktok": {
+   "pakket": "https://ideely.nl/tiktok/",
+   "ideeen": [
+    1,
+    3,
+    4
+   ],
+   "lang": "nl"
+  },
+  "proef_w53": "linkedin NL carrousel (5 dia's TikTok-pakket als PDF); haak jij-situatie (zondag gekookt, 'iets te zout') op alle kanalen; communicatie-onderwerp; reel 5 dia's x 2 s (10 s, NL) zonder audio, dia 1 zonder 'Swipe'; threads thread van 2 zonder slotopdracht, bericht 2 alleen link",
+  "status": "ingepland voor 2027-01-03: linkedin 07:45, instagram 12:15 (reel), threads 19:30"
  }
 ]
